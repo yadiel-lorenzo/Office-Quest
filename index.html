@@ -1370,9 +1370,9 @@ reg({id:'5b',day:5,title:'Atajos de Word: editar y archivo',skill:'Copiar, pegar
  theory:'<table class="rs" style="width:100%;font-size:13px"><tr><td>Ctrl+C</td><td>Copy</td><td>Ctrl+V</td><td>Paste</td></tr><tr><td>Ctrl+X</td><td>Cut</td><td>Ctrl+Z</td><td>Undo</td></tr><tr><td>Ctrl+Y</td><td>Redo</td><td>Ctrl+S</td><td>Save</td></tr><tr><td>Ctrl+O</td><td>Open</td><td>Ctrl+P</td><td>Print</td></tr><tr><td>F12</td><td colspan="3">Save As (guardar con otro nombre)</td></tr></table><ul><li>Los atajos <b>C, X, V</b> trabajan con el <b>Portapapeles</b>: copiar o cortar guarda el texto y pegar lo coloca.</li><li><b>Triple clic</b> selecciona un párrafo; <b>doble clic</b>, una palabra.</li></ul>',
  brief:'Edita el documento usando solo atajos de teclado y el mouse para seleccionar.',
  build:()=>{wordShort('Notice - Word',[
-  {t:'Triple-click the <b>second paragraph</b> and press <b>Ctrl + C</b>.',pts:2},{t:'Click at the <b>end of the last paragraph</b> and press <b>Ctrl + V</b> to paste.',pts:1,hint:'paste goes where the cursor is'},{t:'Press <b>Ctrl + Z</b> to undo.',pts:1},{t:'Press <b>Ctrl + Y</b> to redo.',pts:1},
-  {t:'Triple-click the <b>last paragraph</b> and press <b>Ctrl + X</b>.',pts:2},{t:'Press <b>Ctrl + S</b> to save.',pts:1},{t:'Press <b>Ctrl + O</b>, then click <b>Cancel</b>.',pts:1},
-  {t:'Press <b>Ctrl + P</b>, then click <b>Cancel</b>.',pts:1},{t:'Press <b>F12</b>, key in <b>[Notice_Final]</b> as the file name, and click <b>Save</b>.',pts:2}],
+  {t:'Triple-click the <b>second paragraph</b> and <b>copy</b> it using a keyboard shortcut.',pts:2,hint:'The shortcut is <b>Ctrl + C</b>',late:1},{t:'Click at the <b>end of the last paragraph</b> and <b>paste</b> using a keyboard shortcut.',pts:1,hint:'The shortcut is <b>Ctrl + V</b>',late:1},{t:'<b>Undo</b> the last action using a keyboard shortcut.',pts:1,hint:'The shortcut is <b>Ctrl + Z</b>',late:1},{t:'<b>Redo</b> the action using a keyboard shortcut.',pts:1,hint:'The shortcut is <b>Ctrl + Y</b>',late:1},
+  {t:'Triple-click the <b>last paragraph</b> and <b>cut</b> it using a keyboard shortcut.',pts:2,hint:'The shortcut is <b>Ctrl + X</b>',late:1},{t:'<b>Save</b> the document using a keyboard shortcut.',pts:1,hint:'The shortcut is <b>Ctrl + S</b>',late:1},{t:'Using a keyboard shortcut, <b>open</b> the Open screen, then click <b>Cancel</b>.',pts:1,hint:'The shortcut is <b>Ctrl + O</b>',late:1},
+  {t:'Using a keyboard shortcut, open the <b>print</b> options, then click <b>Cancel</b>.',pts:1,hint:'The shortcut is <b>Ctrl + P</b>',late:1},{t:'Using a keyboard shortcut, open <b>Save As</b>, key in <b>[Notice_Final]</b> as the file name, and click <b>Save</b>.',pts:2,hint:'The shortcut is <b>F12</b>',late:1}],
   'You are editing and saving the chapter notice in Word 2019.',true,(T,ev,t)=>{const c=T.cur,n=s=>s.replace(/\s+/g,' ').trim();
    if(ev==='nosel')return;
    if(ev==='copy'){if(c===0){if(t===n(P2))T.hit(0);else T.err();}return;}
@@ -1757,9 +1757,9 @@ reg({id:'fh',title:'Word shortcuts: Find and Replace',skill:'Find text with Ctrl
  build:()=>{
   const P1='Team Meeting Notice',P2='The next meeting is on Friday at 3:00 pm in room 12. Bring your agenda and a pen.',P3='Please confirm your attendance before the meeting starts. The meeting on Friday is for all members.';
   wordShort('Meeting Notice - Word',[
-   {t:'Press <b>Ctrl + F</b>, key in <b>[agenda]</b>, and click <b>Find Next</b>.',pts:3},
-   {t:'Press <b>Ctrl + H</b>. In Find what key in <b>[Friday]</b>, in Replace with key in <b>[Monday]</b>, and click <b>Replace All</b>.',pts:4},
-   {t:'Press <b>Ctrl + A</b> to select all the text.',pts:1}],
+   {t:'Using a keyboard shortcut, open <b>Find</b>, key in <b>[agenda]</b>, and click <b>Find Next</b>.',pts:3,hint:'The shortcut is <b>Ctrl + F</b>',late:1},
+   {t:'Using a keyboard shortcut, open <b>Replace</b>. In Find what key in <b>[Friday]</b>, in Replace with key in <b>[Monday]</b>, and click <b>Replace All</b>.',pts:4,hint:'The shortcut is <b>Ctrl + H</b>',late:1},
+   {t:'<b>Select all</b> the text using a keyboard shortcut.',pts:1,hint:'The shortcut is <b>Ctrl + A</b>',late:1}],
   'You are preparing a meeting notice in Word 2019. Use the keyboard.',false,
   (T,ev,t)=>{const c=T.cur;
     if(ev==='nosel')return;
@@ -1899,10 +1899,10 @@ reg({id:'5d',title:'Word review (20 points)',skill:'Combine selection, shortcuts
   stage.append(el('wall'));
   const PA='The FBLA chapter is comming to our school store this Friday with new supplies for every student.';
   const T=Tasks('You are finishing the chapter flyer in Word 2019. Complete every task.',[
-   {t:'Triple-click the <b>first paragraph</b> to select it.',pts:2},{t:'Press <b>Ctrl + B</b> to make it bold.',pts:2},{t:'Press <b>Ctrl + E</b> to center it.',pts:2},
+   {t:'Triple-click the <b>first paragraph</b> to select it.',pts:2},{t:'Make it <b>bold</b> using a keyboard shortcut.',pts:2},{t:'<b>Center</b> it using a keyboard shortcut.',pts:2},
    {t:'Right-click the misspelled word and click <b>[coming]</b>.',pts:2},
-   {t:'Double-click the word <b>[supplies]</b> to select it.',pts:2},{t:'Press <b>Ctrl + U</b> to underline it.',pts:2},
-   {t:'Press <b>Ctrl + Z</b> to undo the underline.',pts:2},{t:'Press <b>Ctrl + S</b> to save.',pts:3},{t:'Press <b>Ctrl + P</b> and then click <b>Cancel</b>.',pts:3}]);
+   {t:'Double-click the word <b>[supplies]</b> to select it.',pts:2},{t:'<b>Underline</b> it using a keyboard shortcut.',pts:2},
+   {t:'<b>Undo</b> the underline using a keyboard shortcut.',pts:2},{t:'<b>Save</b> the document using a keyboard shortcut.',pts:3},{t:'Using a keyboard shortcut, open the <b>print</b> options and then click <b>Cancel</b>.',pts:3}]);
   const w=Win({lock:true,title:'Flyer - Word',icon:'🟦',x:50,y:8,w:900,h:600,fixed:true,noMax:true});
   const wa=WordApp(w.body,'<p>'+PA.replace('comming','<span class="sp" data-fix="coming">comming</span>')+'</p><p>Visit us in room 12 after school.</p>');
   wa.page.style.height='380px';wa.page.style.width='720px';
