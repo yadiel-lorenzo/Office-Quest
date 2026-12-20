@@ -235,7 +235,7 @@ let STORE={users:[],cur:''},S=blankS();
 try{const st=JSON.parse(localStorage.getItem('mm3')||'null');
   if(st&&Array.isArray(st.users))STORE=st;
   else{const old=JSON.parse(localStorage.getItem('mm2')||'null');if(old&&old.name){STORE={users:[Object.assign(blankS(),old)],cur:old.name};}}
-  const u=STORE.users.find(x=>x.name===STORE.cur);if(u)S=Object.assign(blankS(),u);}catch(e){}
+  }catch(e){}
 function save(){try{if(S.name){const i=STORE.users.findIndex(x=>x.name===S.name);if(i<0)STORE.users.push(S);else STORE.users[i]=S;STORE.cur=S.name;}localStorage.setItem('mm3',JSON.stringify(STORE));}catch(e){}}
 function switchUser(name){const u=STORE.users.find(x=>x.name===name);S=u?Object.assign(blankS(),u):Object.assign(blankS(),{name:name});save();}
 let active=false;
@@ -1618,17 +1618,12 @@ mreg('mKA','Match: typing keys','Match each key of the main keyboard with its fu
  {k:'space',card:KC('Space bar'),def:'Separates the words.'},
  {k:'enter',card:KC('Enter'),def:'Moves down to the next line.'},
  {k:'esc',card:KC('Esc'),def:'The escape key: usually cancels processes or operations.'}]);
-mreg('mKB','Match: control and navigation keys','Match each control, navigation and numeric-keypad key with its function.',
- '<ul><li>The <b>modifier</b> keys (Ctrl, Alt, Windows, Esc) are combined with other keys to run shortcuts.</li><li>The <b>navigation</b> keys work as a substitute for the mouse: they move the cursor through the document.</li></ul>',
- 'Drag each key onto its function.','You are learning the navigation and control keys.',[
- {k:'num',card:KC('Num Lock'),def:'Locks the numeric keypad.'},
- {k:'home',card:KC('Home'),def:'Takes you to the start of a page or line.'},
- {k:'end',card:KC('End'),def:'Takes you to the end of a page or line.'},
- {k:'pgup',card:KC('Page Up'),def:'Goes back one page.'},
- {k:'pgdn',card:KC('Page Down'),def:'Goes forward one page.'},
- {k:'ins',card:KC('Insert'),def:'Switches between inserting and overwriting text.'},
- {k:'ctrl',card:KC('Ctrl'),def:'Control: together with other keys it activates shortcut functions.'},
- {k:'win',card:KC('⊞ Windows'),def:'Opens the Start menu options. Together with other keys it runs shortcuts (Windows + D).'}]);
+mreg('mKB','Match: shortcut keys','Match each shortcut key with its function.',
+ '<ul><li>The <b>modifier</b> keys (Ctrl, Alt and Windows) are never used alone: you hold them down and press another key to run a <b>shortcut</b>.</li><li>Examples: <b>Ctrl + C</b> copies, <b>Alt + Tab</b> switches windows and <b>Windows + D</b> shows the Desktop.</li></ul>',
+ 'Drag each key onto its function.','You are learning the keys that make shortcuts.',[
+ {k:'ctrl',card:KC('Ctrl'),def:'Control: together with other keys it activates shortcut functions (Ctrl + C).'},
+ {k:'alt',card:KC('Alt'),def:'Alternate: together with other keys it runs shortcuts (Alt + Tab).'},
+ {k:'win',card:KC('⊞ Windows'),def:'Opens the Start menu. Together with other keys it runs shortcuts (Windows + D).'}]);
 mreg('mFn','Match: function keys','Match each function key with what it does.',
  '<ul><li>The function keys go from <b>F1</b> to <b>F12</b>. They are also called shortcut keys: they speed up your work.</li></ul>',
  'Drag each key onto what it does.','You are learning the function keys.',[
@@ -1822,9 +1817,18 @@ reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Wind
   const big=el('',card);css(big,{marginTop:'0',minHeight:'56px'});
   const act=el('',card);css(act,{marginTop:'6px',fontSize:'16px',minHeight:'30px',padding:'4px 12px',background:'#f1f5ff',borderRadius:'10px'});
   const log=el('',card);css(log,{marginTop:'6px',fontSize:'14px',color:'#5a6a92'});
-  const fsb=document.createElement('button');fsb.textContent='⛶ Full screen (recommended)';css(fsb,{position:'absolute',right:'14px',top:'12px',padding:'8px 14px',fontSize:'13px',border:0,borderRadius:'10px',background:'#2f6bff',color:'#fff',cursor:'pointer'});card.append(fsb);
+  const fsb=document.createElement('button');fsb.textContent='⛶ Full screen (recommended)';css(fsb,{position:'absolute',right:'14px',top:'12px',padding:'8px 14px',fontSize:'13px',border:0,borderRadius:'10px',background:'#2f6bff',color:'#fff',cursor:'pointer'});card.append(fsb);fsb.style.display='none';
   fsb.onclick=()=>{const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>{if(navigator.keyboard&&navigator.keyboard.lock)return navigator.keyboard.lock();}).catch(()=>{});};
   onClean(()=>{try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();if(document.fullscreenElement)document.exitFullscreen();}catch(e){}});
+
+  const lockGate=el('',stage);css(lockGate,{position:'absolute',left:'20px',top:'164px',width:'960px',height:'448px',zIndex:990,background:'#0b1f4de8',borderRadius:'12px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'14px',color:'#fff',textAlign:'center',padding:'30px',boxSizing:'border-box'});
+  lockGate.innerHTML='<div style="font-size:26px;font-weight:800">Before you start</div><div style="font-size:17px;max-width:640px;line-height:1.5">The game will go to <b>full screen</b> and will take control of the keyboard, so your real computer does <b>not</b> react to the shortcuts. Everything happens on the practice desktop below. To leave full screen at any time, hold the <b>Esc</b> key.</div>';
+  const gb=document.createElement('button');gb.textContent='▶ Start practice (full screen)';css(gb,{padding:'14px 30px',fontSize:'20px',border:0,borderRadius:'12px',background:'#2f6bff',color:'#fff',cursor:'pointer',fontWeight:'700'});lockGate.append(gb);
+  const gnote=el('',lockGate);css(gnote,{fontSize:'13px',color:'#ffd8a8',minHeight:'18px'});
+  const lockKeys=()=>{try{if(navigator.keyboard&&navigator.keyboard.lock)return navigator.keyboard.lock();}catch(e){}return Promise.resolve();};
+  gb.onclick=()=>{const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(lockKeys).then(()=>{lockGate.style.display='none';inpFocus();}).catch(()=>{gnote.textContent='Full screen was blocked by this browser. You can still practice, but your computer may react to some shortcuts.';gb.textContent='Practice without full screen';gb.onclick=()=>{lockGate.style.display='none';};});};
+  const inpFocus=()=>{try{document.body.focus();}catch(e){}};
+  listen(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&T.cur<C.length){lockGate.style.display='flex';gb.textContent='▶ Start practice (full screen)';gnote.textContent='You left full screen. Click the button to continue.';}});
   const fb=document.createElement('button');fb.textContent='I pressed it, but the page did not notice';css(fb,{display:'none',position:'absolute',left:'14px',top:'12px',padding:'6px 12px',fontSize:'12px',border:'2px solid #e8590c',borderRadius:'10px',background:'#fff7ed',color:'#9a3412',cursor:'pointer'});card.append(fb);
   function showCombo(){const c=C[T.cur];big.innerHTML=c?c.k.map(x=>'<span class="kc" style="font-size:24px;padding:6px 14px">'+(x==='Win'?'⊞ Win':x)+'</span>').join('<b style="font-size:24px"> + </b>'):'<div style="font-size:34px;color:#2b9a54">✔ All shortcuts done</div>';
     const f=FX[T.cur];act.innerHTML=f?'<span style="font-size:34px;vertical-align:middle">'+f[0]+'</span> <b style="color:#1b2a4e">'+f[1]+'</b> <span style="color:#5a6a92">— '+f[2]+'</span>':'';fb.style.display='none';waited=0;}
@@ -1833,7 +1837,7 @@ reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Wind
     big.innerHTML='<div style="font-size:30px;font-weight:800;color:#2b9a54;padding-top:12px;animation:pop .5s">✔ '+f[1]+'</div>';act.innerHTML='';act.style.display='none';sim(T.cur-1);
     setTimeout(()=>{act.style.display='';showCombo();},2400);}};
   showCombo();
-  listen(document,'keydown',e=>{const m={Meta:'meta',Alt:'alt',Control:'ctrl',Shift:'shift'}[e.key];if(m)last[m]=now();
+  listen(document,'keydown',e=>{if(e.metaKey||e.altKey||(e.ctrlKey&&e.shiftKey))e.preventDefault();const m={Meta:'meta',Alt:'alt',Control:'ctrl',Shift:'shift'}[e.key];if(m)last[m]=now();
     log.textContent='Keys detected: '+[e.metaKey?'Win':'',e.ctrlKey?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',['Meta','Control','Alt','Shift'].includes(e.key)?'':(e.key.length===1?e.key.toUpperCase():e.key)].filter(Boolean).join(' + ');
     const c=C[T.cur];if(c&&c.test(e)){e.preventDefault();done();}},true);
   const osHit=kind=>{const c=C[T.cur];if(!c||c.os!==kind)return;if(c.need.every(rec))done();};
@@ -1956,19 +1960,20 @@ reg({id:'rsz',title:'Resize with the handles',skill:'Select an object and drag i
 /* --- Drag and drop --- */
 reg({id:'dnd',title:'Drag and drop',skill:'Drag a file and drop it onto the correct folder or the Recycle Bin.',
  theory:'<ul><li><b>Drag and drop</b> means: <b>press</b> the left button on an object, <b>hold</b> it, <b>move</b> the pointer to the destination and <b>release</b>.</li><li>Release only when the destination is <b>highlighted</b> or the pointer is over it. If you release in the wrong place, the object goes back.</li><li>Dragging a file to a folder <b>moves</b> it. Dragging a file to the <b>Recycle Bin</b> deletes it.</li><li>Use the file type (the icon and the extension) to choose the right folder.</li></ul>',
- brief:'Drag each file to the folder named in the task bar.',
+ brief:'The task bar names a file. Decide where it belongs and drag it there.',
  build:()=>{
   grid();
-  const F=[['Report.docx','📄','#2f6bff',60,40],['Photo.jpg','🖼️','#2b9a54',270,40],['Song.mp3','🎵','#c2255c',480,40],['OldDraft.tmp','📃','#868e96',690,40]];
-  const D=[['Documents','📁',60,330,'#2f6bff'],['Pictures','📁',270,330,'#2b9a54'],['Music','📁',480,330,'#c2255c'],['Recycle Bin','🗑️',730,330,'#e03131']];
-  const T=Tasks('You are organizing the files on your desktop. Drag each file to the right place.',[
-   {t:'Drag <b>[Report.docx]</b> to the <b>Documents</b> folder.',pts:2},{t:'Drag <b>[Photo.jpg]</b> to the <b>Pictures</b> folder.',pts:2},
-   {t:'Drag <b>[Song.mp3]</b> to the <b>Music</b> folder.',pts:2},{t:'Drag <b>[OldDraft.tmp]</b> to the <b>Recycle Bin</b>.',pts:2}]);
+  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const fx=shuf([60,270,480,690]),dx=shuf([60,270,480,730]);
+  const F=[['Report.docx','📄','#2f6bff',fx[0],40],['Photo.jpg','🖼️','#2b9a54',fx[1],40],['Song.mp3','🎵','#c2255c',fx[2],40],['OldDraft.tmp','📃','#868e96',fx[3],40]];
+  const D=[['Documents','📁',dx[0],330,'#2f6bff'],['Pictures','📁',dx[1],330,'#2b9a54'],['Music','📁',dx[2],330,'#c2255c'],['Recycle Bin','🗑️',dx[3],330,'#e03131']];
+  const ord=shuf([0,1,2,3]);
+  const T=Tasks('You are organizing the files on your desktop. Classify each file: drag it to the place where it belongs.',ord.map(i=>({t:'Classify <b>['+F[i][0]+']</b>: drag it to the folder where it belongs.',pts:2,hint:'look at the extension of the file name',late:1})));
   const dz=D.map(d=>{const b=mkBox(stage,{position:'absolute',left:d[2]+'px',top:d[3]+'px',width:'190px',height:'150px',border:'3px dashed '+d[4],borderRadius:'16px',background:'#ffffffcc',textAlign:'center',font:'700 20px system-ui',color:d[4],paddingTop:'22px',boxSizing:'border-box'},'<div style="font-size:54px">'+d[1]+'</div>'+d[0]);return{b,x:d[2],y:d[3],n:d[0]};});
   F.forEach((f,i)=>{const it=mkBox(stage,{position:'absolute',left:f[3]+'px',top:f[4]+'px',width:'170px',height:'120px',background:'#fff',border:'3px solid '+f[2],borderRadius:'14px',textAlign:'center',font:'700 17px system-ui',color:'#1b2a4e',paddingTop:'10px',boxSizing:'border-box',cursor:'grab',zIndex:5,touchAction:'none'},'<div style="font-size:46px">'+f[1]+'</div>'+f[0]);
    it.classList.add('item');
    dragItem(it,(cx,cy)=>{const z=dz.find(d=>cx>d.x&&cx<d.x+190&&cy>d.y&&cy<d.y+150);if(!z){return false;}
-    if(T.cur===i&&z.n===['Documents','Pictures','Music','Recycle Bin'][i]){css(it,{left:z.x+10+'px',top:z.y+(i===3?20:30)+'px',transform:'scale(.55)',opacity:'.9'});it.classList.add('locked');T.hit(i);return true;}
+    if(ord[T.cur]===i&&z.n===['Documents','Pictures','Music','Recycle Bin'][i]){css(it,{left:z.x+10+'px',top:z.y+(i===3?20:30)+'px',transform:'scale(.55)',opacity:'.9'});it.classList.add('locked');T.hit(T.cur);return true;}
     T.err();return false;});});
  }});
 /* --- Rubber-band selection and Ctrl+click --- */
