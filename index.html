@@ -1594,17 +1594,17 @@ mreg('mWin','Match: Windows 11 parts','Match each part of the Windows 11 screen 
  {k:'quick',name:'Quick Settings',card:art('w_quick'),def:'A panel for Wi-Fi, Bluetooth, brightness and volume.'}]);
 /* ---------- Word 2019 ---------- */
 const TC=t=>'<div style="font-weight:800;font-size:17px;text-align:center;color:#1b3f9e;line-height:1.1">'+t+'</div>';
-mreg('mWord','Match: Word 2019 terms','Match each Word 2019 term with its definition.',
- '<ul><li>The <b>ribbon</b> has <b>tabs</b> at the top, <b>groups</b> of related items, and <b>commands</b> inside each group.</li><li>Use <b>Save</b> to keep your changes under the same name. Use <b>Save As</b> for a copy, a new name, or another format such as PDF.</li></ul>',
- 'Drag each term onto its definition.','You are learning the vocabulary of Word 2019.',[
- {k:'tab',card:TC('Tab'),def:'Located at the top of the ribbon.'},
+mreg('mWord','Match: parts of the Word 2019 window','Match each part of the Word window with its definition.',
+ '<ul><li>The <b>ribbon</b> has <b>tabs</b> at the top, <b>groups</b> of related items, and <b>commands</b> inside each group.</li><li>The <b>Quick Access Toolbar</b> is at the top left. The <b>Status Bar</b> is at the bottom. The <b>Ruler</b> measures the page.</li></ul>',
+ 'Drag each term onto its definition.','You are learning the parts of the Word 2019 window.',[
+ {k:'tab',card:TC('Tab'),def:'Located at the top of the ribbon (File, Home, Insert...).'},
  {k:'grp',card:TC('Group'),def:'Contains related items. The group names are at the bottom of the ribbon.'},
  {k:'cmd',card:TC('Command'),def:'Buttons, boxes for keying information, and menus that give a choice of options.'},
- {k:'fp',card:TC('Format Painter'),def:'Copies the format of a text and applies it to another. Double-click it to keep it active.'},
- {k:'mini',card:TC('Mini Toolbar'),def:'A small floating menu that appears when you select text or right-click.'},
- {k:'back',card:TC('Backstage View'),def:'Opens with the File button: Home, New, Open, Info, Save, Save As and Print.'},
- {k:'sa',card:TC('Save As'),def:'Saves the first time, with a different name, or to a different place or format.'},
- {k:'pdf',card:TC('PDF'),def:'Portable Document Format: keeps the format and cannot be modified easily.'}]);
+ {k:'dlg',card:TC('Dialog Box Launcher'),def:'The small arrow in the corner of a group. It opens a dialog box with more options.'},
+ {k:'qat',card:TC('Quick Access Toolbar'),def:'Shortcuts to common commands such as Save, Undo and Redo.'},
+ {k:'ip',card:TC('Insertion Point'),def:'The blinking vertical line that shows where the text will appear.'},
+ {k:'sb',card:TC('Status Bar'),def:'Shows the page number, the word count and the language.'},
+ {k:'ru',card:TC('Ruler'),def:'Measures the page margins and the indents.'}]);
 /* ---------- Keyboard ---------- */
 const KC=t=>'<span class="kc" style="font-size:16px">'+t+'</span>';
 mreg('mKA','Match: typing keys','Match each key of the main keyboard with its function.',
@@ -2160,13 +2160,16 @@ function labelGame(rounds){
       const o=mkBox(layer,{position:'absolute',left:a.x-2+'px',top:a.y-2+'px',width:a.w+4+'px',height:a.h+4+'px',border:'2px dashed #e8590c',borderRadius:'4px',boxSizing:'border-box',background:'#e8590c12'});
       const cx=(c.includes('r')?a.x+a.w:a.x)+(it.dx||0),cy=(c.includes('b')?a.y+a.h:a.y)+(it.dy||0);
       const m=mkBox(layer,{position:'absolute',left:cx-14+'px',top:cy-14+'px',width:'28px',height:'28px',borderRadius:'50%',background:'#e8590c',color:'#fff',font:'800 14px system-ui',textAlign:'center',lineHeight:'28px',boxShadow:'0 2px 6px #0006',border:'2px solid #fff',boxSizing:'border-box'},it.n);
-      marks[it.k]={m,o,cx,cy};});
+      marks[it.k]={m,o,cx,cy,rect:{x:a.x-2,y:a.y-2,w:a.w+4,h:a.h+4}};});
     const order=R.items.slice().sort(()=>Math.random()-.5);
     order.forEach((it,i)=>{const hx=14+(i%4)*245,hy=462+Math.floor(i/4)*50;
       const c=mkBox(stage,{left:hx+'px',top:hy+'px',width:'228px',height:'40px',borderRadius:'10px',borderWidth:'2px',font:'700 15px system-ui',color:'#1b2a4e',flexDirection:'row'},it.label);c.classList.add('item');cards.push(c);
       dragItem(c,(cx0,cy0,_i,pp)=>{const cx=pp?pp.x:cx0,cy=pp?pp.y:cy0;
-        let hit=null,best=1e9;Object.keys(marks).forEach(k=>{if(marks[k].done)return;const d=Math.hypot(cx-marks[k].cx,cy-marks[k].cy);if(d<best){best=d;hit=k;}});
-        if(best>110)return false;                       // dropped far from every badge: just snap back
+        let hit=null,best=1e9,ba=1e12;
+        Object.keys(marks).forEach(k=>{const mk=marks[k];if(mk.done)return;const r=mk.rect,ar=r.w*r.h;
+          if(cx>=r.x&&cx<=r.x+r.w&&cy>=r.y&&cy<=r.y+r.h){if(ar<ba){ba=ar;hit=k;best=0;}}});
+        if(hit===null)Object.keys(marks).forEach(k=>{if(marks[k].done)return;const d=Math.hypot(cx-marks[k].cx,cy-marks[k].cy);if(d<best){best=d;hit=k;}});
+        if(best>45)return false;                       // dropped away from every part: just snap back
         if(hit===it.k){const mk=marks[it.k];mk.done=1;mk.m.style.background='#2b9a54';mk.m.textContent='✓';mk.o.style.borderColor='#2b9a54';mk.o.style.background='#2b9a5414';
           css(c,{left:hx+'px',top:hy+'px'});c.classList.add('locked');c.textContent=it.n+' · '+it.label+' ✓';
           if(--left===0){if(ri+1<rounds.length)setTimeout(()=>{T.hit(ri);show(ri+1);},700);else T.hit(ri);}
