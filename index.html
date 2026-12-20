@@ -263,7 +263,7 @@ const MISSIONS=[],DAYS=[
  {n:2,name:'Mouse Control',color:'#7b3fe4',sub:'Pointing, clicks, dragging, resizing, selecting icons, scrolling and sliders.'},
  {n:3,name:'Keyboard',color:'#c2255c',sub:'Key groups, function keys and modifier keys.'},
  {n:4,name:'Windows 11',color:'#2b9a54',sub:'The desktop, taskbar, Start menu, shutting down, and managing windows.'},
- {n:5,name:'Windows Shortcuts',color:'#5f3dc4',sub:'Typing Spanish letters, and Win + D, Win + E, Alt + Tab, Win + L and more.'},
+ {n:5,name:'Windows Shortcuts',color:'#5f3dc4',sub:'Typing Spanish letters, and Win + D, Win + E, Alt + Tab, Win + Shift + S and more.'},
  {n:6,name:'File Manager',color:'#0c8599',sub:'File Explorer: create, drag and drop, move, copy, rename and delete.'},
  {n:7,name:'Word Parts',color:'#e8590c',sub:'The ribbon, labeling the parts of Word, selecting text and right-click.'},
  {n:8,name:'Word Shortcuts',color:'#d9480f',sub:'Ctrl shortcuts and their functions, Find, Replace, F12, and a review.'},
@@ -1642,7 +1642,6 @@ mreg('mWinS','Match: Windows shortcuts','Match each Windows 11 shortcut with its
  'Drag each shortcut onto its action.','You are learning the Windows 11 keyboard shortcuts.',[
  {k:'d',card:K('Win','D'),def:'Shows the Desktop.'},
  {k:'e',card:K('Win','E'),def:'Opens File Explorer.'},
- {k:'l',card:K('Win','L'),def:'Locks the PC when you leave your seat.'},
  {k:'a',card:K('Win','A'),def:'Opens Quick Settings (Wi-Fi, Bluetooth, brightness and volume).'},
  {k:'n',card:K('Win','N'),def:'Opens the clock and the calendar.'},
  {k:'tab',card:K('Alt','Tab'),def:'Switches between the open windows.'},
@@ -1773,7 +1772,7 @@ reg({id:'fh',title:'Word shortcuts: Find and Replace',skill:'Find text with Ctrl
  }});
 /* ---- Windows shortcuts on the real keyboard ---- */
 reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Windows 11 keyboard shortcuts on the real keyboard.',
- theory:(()=>{const R=(k,t)=>'<div class="kr"><span class="kk">'+k+'</span><span>'+t+'</span></div>';return '<div class="kg">'+R(K('Win','D'),'Shows the Desktop')+R(K('Win','E'),'Opens File Explorer')+R(K('Win','A'),'Opens Quick Settings')+R(K('Win','N'),'Opens the clock and calendar')+R(K('Win','L'),'Locks the PC')+R(K('Win','←'),'Snaps the window to the left')+R(K('Win','→'),'Snaps the window to the right')+R(K('Alt','Tab'),'Switches between windows')+R(K('Win','Shift','S'),'Opens the Snipping Tool')+R(K('Ctrl','Shift','N'),'Opens a private (InPrivate) window')+'</div><ul><li>Press the keys on your <b>real keyboard</b>. Some shortcuts open another program: close it or press <b>Esc</b> to come back to the game.</li><li>Click <b>Full screen</b> in the mission for best results. If your computer does not report a shortcut, a button appears after a few seconds.</li></ul>';})(),
+ theory:(()=>{const R=(k,t)=>'<div class="kr"><span class="kk">'+k+'</span><span>'+t+'</span></div>';return '<div class="kg">'+R(K('Win','D'),'Shows the Desktop')+R(K('Win','E'),'Opens File Explorer')+R(K('Win','A'),'Opens Quick Settings')+R(K('Win','N'),'Opens the clock and calendar')+R(K('Win','←'),'Snaps the window to the left')+R(K('Win','→'),'Snaps the window to the right')+R(K('Alt','Tab'),'Switches between windows')+R(K('Win','Shift','S'),'Opens the Snipping Tool')+R(K('Ctrl','Shift','N'),'Opens a private (InPrivate) window')+'</div><ul><li>In the mission you only see the <b>action</b>. Press the shortcut yourself on your <b>real keyboard</b>: the practice desktop shows what happens.</li><li>If you press a wrong shortcut, the mission shows you the right one.</li></ul>';})(),
  brief:'Press each shortcut on your real keyboard. Windows may open other windows: come back to the game each time.',
  build:()=>{
   stage.append(el('wall'));
@@ -1786,10 +1785,10 @@ reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Wind
    {k:['Win','→'],t:'Press <b>Win + →</b> to snap the window to the right.',test:e=>e.metaKey&&e.code==='ArrowRight',os:'resize',need:['meta']},
    {k:['Alt','Tab'],t:'Press <b>Alt + Tab</b> to switch between windows.',test:e=>e.altKey&&e.code==='Tab',os:'blur',need:['alt']},
    {k:['Win','Shift','S'],t:'Press <b>Win + Shift + S</b> to open the Snipping Tool.',test:e=>e.metaKey&&e.shiftKey&&e.code==='KeyS',os:'blur',need:['meta','shift']},
-   {k:['Ctrl','Shift','N'],t:'Press <b>Ctrl + Shift + N</b> to open a private window.',test:e=>e.ctrlKey&&e.shiftKey&&e.code==='KeyN',os:'blur',need:['ctrl','shift']},
-   {k:['Win','L'],t:'Press <b>Win + L</b> to lock the PC.',test:e=>e.metaKey&&e.code==='KeyL',os:'hidden',need:['meta']}];
-  const FX=[['🖥️','Shows the Desktop','The windows hide and the Desktop appears'],['📁','Opens File Explorer','The File Explorer window opens'],['⚙️','Opens Quick Settings','The panel with Wi-Fi, volume and brightness opens'],['📅','Opens the clock and calendar','The calendar panel opens'],['◧','Snaps the window to the left','The window fills the left half of the screen'],['◨','Snaps the window to the right','The window fills the right half of the screen'],['🗗','Switches between windows','You jump to the other open window'],['✂️','Opens the Snipping Tool','The screen dims so you can select an area'],['🕶️','Opens a private window','A browser window opens that saves no history'],['🔒','Locks the PC','The lock screen appears']];
-  const T=Tasks('You are practicing the Windows 11 keyboard shortcuts on your own computer.',C.map(c=>({t:c.t,pts:1})));
+   {k:['Ctrl','Shift','N'],t:'Press <b>Ctrl + Shift + N</b> to open a private window.',test:e=>e.ctrlKey&&e.shiftKey&&e.code==='KeyN',os:'blur',need:['ctrl','shift']}];
+  const FX=[['🖥️','Shows the Desktop','The windows hide and the Desktop appears'],['📁','Opens File Explorer','The File Explorer window opens'],['⚙️','Opens Quick Settings','The panel with Wi-Fi, volume and brightness opens'],['📅','Opens the clock and calendar','The calendar panel opens'],['◧','Snaps the window to the left','The window fills the left half of the screen'],['◨','Snaps the window to the right','The window fills the right half of the screen'],['🗗','Switches between windows','You jump to the other open window'],['✂️','Opens the Snipping Tool','The screen dims so you can select an area'],['🕶️','Opens a private window','A browser window opens that saves no history']];
+  const GOAL=['show the Desktop','open File Explorer','open Quick Settings','open the clock and calendar','snap the window to the left','snap the window to the right','switch between windows','open the Snipping Tool','open a private window'];
+  const T=Tasks('You are practicing the Windows 11 keyboard shortcuts on your own computer.',C.map((c,i)=>({t:'Press the shortcut to <b>'+GOAL[i]+'</b>.',pts:1,hint:'The shortcut is <b>'+c.k.join(' + ')+'</b>',late:1})));
 
   /* ---- simulated Windows desktop ---- */
   const D=el('sd',stage);css(D,{left:'20px',top:'164px',width:'960px',height:'448px'});
@@ -1830,8 +1829,10 @@ reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Wind
   const inpFocus=()=>{try{document.body.focus();}catch(e){}};
   listen(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&T.cur<C.length){lockGate.style.display='flex';gb.textContent='▶ Start practice (full screen)';gnote.textContent='You left full screen. Click the button to continue.';}});
   const fb=document.createElement('button');fb.textContent='I pressed it, but the page did not notice';css(fb,{display:'none',position:'absolute',left:'14px',top:'12px',padding:'6px 12px',fontSize:'12px',border:'2px solid #e8590c',borderRadius:'10px',background:'#fff7ed',color:'#9a3412',cursor:'pointer'});card.append(fb);
-  function showCombo(){const c=C[T.cur];big.innerHTML=c?c.k.map(x=>'<span class="kc" style="font-size:24px;padding:6px 14px">'+(x==='Win'?'⊞ Win':x)+'</span>').join('<b style="font-size:24px"> + </b>'):'<div style="font-size:34px;color:#2b9a54">✔ All shortcuts done</div>';
-    const f=FX[T.cur];act.innerHTML=f?'<span style="font-size:34px;vertical-align:middle">'+f[0]+'</span> <b style="color:#1b2a4e">'+f[1]+'</b> <span style="color:#5a6a92">— '+f[2]+'</span>':'';fb.style.display='none';waited=0;}
+  function showCombo(){const c=C[T.cur],f=FX[T.cur];
+    big.innerHTML=c?'<div style="font-size:15px;color:#5a6a92">Task '+(T.cur+1)+' of '+C.length+' — which shortcut will you press to...</div><div style="font-size:30px;font-weight:800;color:#1b2a4e;margin-top:4px"><span style="vertical-align:middle;font-size:38px">'+f[0]+'</span> '+GOAL[T.cur].charAt(0).toUpperCase()+GOAL[T.cur].slice(1)+'?</div>':'<div style="font-size:34px;color:#2b9a54;padding-top:14px">✔ All shortcuts done</div>';
+    act.innerHTML='';act.style.display='none';fb.style.display='none';waited=0;}
+  const say2=()=>{log.style.color='#d9480f';log.textContent+='  — not this one. Read the task again.';setTimeout(()=>log.style.color='',1500);};
   const last={meta:-1e9,alt:-1e9,ctrl:-1e9,shift:-1e9};let waited=0;const now=()=>performance.now(),rec=k=>now()-last[k]<2500;
   const done=()=>{if(T.cur<C.length){const f=FX[T.cur];T.hit(T.cur);
     big.innerHTML='<div style="font-size:30px;font-weight:800;color:#2b9a54;padding-top:12px;animation:pop .5s">✔ '+f[1]+'</div>';act.innerHTML='';act.style.display='none';sim(T.cur-1);
@@ -1839,7 +1840,8 @@ reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Wind
   showCombo();
   listen(document,'keydown',e=>{if(e.metaKey||e.altKey||(e.ctrlKey&&e.shiftKey))e.preventDefault();const m={Meta:'meta',Alt:'alt',Control:'ctrl',Shift:'shift'}[e.key];if(m)last[m]=now();
     log.textContent='Keys detected: '+[e.metaKey?'Win':'',e.ctrlKey?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',['Meta','Control','Alt','Shift'].includes(e.key)?'':(e.key.length===1?e.key.toUpperCase():e.key)].filter(Boolean).join(' + ');
-    const c=C[T.cur];if(c&&c.test(e)){e.preventDefault();done();}},true);
+    const c=C[T.cur];if(c&&c.test(e)){e.preventDefault();done();}
+    else if(c&&!e.repeat&&!['Meta','Control','Alt','Shift'].includes(e.key)&&(e.metaKey||e.altKey||e.ctrlKey)){T.err();say2();}},true);
   const osHit=kind=>{const c=C[T.cur];if(!c||c.os!==kind)return;if(c.need.every(rec))done();};
   listen(window,'blur',()=>{const c=C[T.cur];if(c&&c.os==='blur')osHit('blur');});
   listen(document,'visibilitychange',()=>{if(document.hidden)osHit('hidden');});
