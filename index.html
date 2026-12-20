@@ -47,7 +47,7 @@ body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#0f1b33;col
 .mdef{position:absolute;background:#fff;border:3px dashed #7b8bb3;border-radius:12px;display:flex;align-items:center;padding:4px 10px 4px 122px;font-size:14px;line-height:1.25;color:#1b2540;font-weight:600;box-sizing:border-box}
 .mdef.ok{border-style:solid;border-color:#2b9a54;background:#ebfbee}
 .mdef.hot{background:#e7efff;border-color:#2f6bff}
-.mcard .ca{pointer-events:none;display:flex;align-items:center;justify-content:center}
+.mcard .kc{min-width:0;padding:3px 5px;font-size:12px;margin:0 1px;white-space:nowrap;flex:none}.mcard .ca b{font-size:12px;margin:0 1px;flex:none}.mcard.locked .kc{font-size:11px;padding:3px 4px}.mcard .ca{pointer-events:none;flex-wrap:nowrap;display:flex;align-items:center;justify-content:center}
 .mcard .cn{pointer-events:none;font-size:12px;font-weight:700;margin-top:1px;color:#1b2540;text-align:center;line-height:1.1}
 #gate{position:absolute;left:0;width:1000px;height:620px;background:#0b1633d9;border-radius:12px;z-index:5;display:flex;align-items:center;justify-content:center}
 #gate .gi{background:#fff;color:#1b2540;border-radius:16px;padding:26px 34px;max-width:640px;text-align:center;box-shadow:0 10px 40px #000a}
@@ -66,6 +66,20 @@ body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#0f1b33;col
 #panel .sc{margin-top:10px;font-size:12px;color:#9fb2dc}
 .overlay{position:absolute;inset:0;background:#f4f7fcf5;color:#1b2540;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 60px;z-index:2000;overflow:auto}
 .overlay h2{margin:0 0 8px;font-size:28px}
+.ovt{justify-content:flex-start!important;overflow:hidden!important;padding:18px 40px 14px!important}
+.ovt .tb2{flex:1;min-height:0;overflow:auto;width:100%;max-width:900px;text-align:left;padding:2px 6px}
+.th{background:#fff;border-radius:14px;padding:12px 16px 14px;box-shadow:0 2px 10px #1b25401a}
+.th .thh{font-weight:800;font-size:17px;margin-bottom:4px}
+.th ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;counter-reset:t}
+.th li{counter-increment:t;position:relative;background:#f4f7fc;border-radius:10px;padding:10px 12px 10px 46px;font-size:15px;line-height:1.45}
+.th li::before{content:counter(t);position:absolute;left:11px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.th .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 18px;margin:8px 0 4px}
+.th .kr{display:flex;align-items:center;gap:10px;background:#f4f7fc;border-radius:10px;padding:6px 10px;font-size:14px}
+.th .kr .kk{flex:0 0 auto;min-width:150px;white-space:nowrap}.th .kr .kc{font-size:12px;padding:3px 7px}.th .kr b{font-size:12px}
+.goal{margin-top:10px;background:#fff;border-left:5px solid #2f6bff;border-radius:8px;padding:8px 14px;font-size:15px}
+.goal2{margin:8px 4px 0;color:#43517a;font-size:14.5px}
+.tfoot{display:flex;gap:12px;justify-content:center;padding-top:10px;flex:none}
+.tfoot button{margin:0!important}
 .overlay p{font-size:16px;line-height:1.5;max-width:680px;margin:5px 0}
 .btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 24px;font-size:16px;font-weight:700;cursor:pointer;margin:12px 5px 0;font-family:inherit}
 .btn.alt{background:#fff;color:#2f6bff;border:2px solid #2f6bff}
@@ -216,13 +230,13 @@ function btn(o,txt,fn,alt,color){const b=document.createElement('button');b.clas
 /* ---- misiones ---- */
 const MISSIONS=[],DAYS=[
  {n:1,name:'Computer Parts',color:'#2f6bff',sub:'External and internal hardware, ports, input and output devices, and turning the computer on.'},
- {n:2,name:'Mouse Control',color:'#7b3fe4',sub:'Pointing, left, double and right click, and dragging.'},
+ {n:2,name:'Mouse Control',color:'#7b3fe4',sub:'Pointing, clicks, dragging, resizing with handles, drag and drop, selecting icons, scrolling and sliders.'},
  {n:3,name:'Windows 11',color:'#2b9a54',sub:'The desktop, taskbar, Start menu, shutting down, and managing windows.'},
  {n:4,name:'File Manager',color:'#0c8599',sub:'File Explorer: open, select, move, copy, rename, create and delete.'},
  {n:5,name:'Word 2019',color:'#e8590c',sub:'The ribbon, selecting text, right-click, and the Font and Paragraph groups.'},
  {n:6,name:'Keyboard',color:'#c2255c',sub:'Key groups, function keys, and typing Spanish letters and symbols.'},
  {n:7,name:'Windows Shortcuts',color:'#5f3dc4',sub:'Win + D, Win + E, Alt + Tab, Win + L and more, on your real keyboard.'},
- {n:8,name:'Word Shortcuts',color:'#d9480f',sub:'Ctrl shortcuts, Format Painter, Find, Replace, F12, and the final exam.'}];
+ {n:8,name:'Word Shortcuts',color:'#d9480f',sub:'Ctrl shortcuts, Find, Replace, F12, and the final exam.'}];
 function reg(m){MISSIONS.push(m);}
 const mById=id=>MISSIONS.find(m=>m.id===id);
 const dayMs=n=>MISSIONS.filter(m=>m.day===n);
@@ -232,9 +246,13 @@ let curM=null;
 function run(m){
   reset();active=false;curM=m;const D=DAYS[m.day-1];
   setHud(D.name,D.color,m.title);
-  const o=overlay('<h2 style="color:'+D.color+'">'+m.title+'</h2><div style="text-align:left;background:#fff;border-left:6px solid '+D.color+';padding:10px 18px;border-radius:8px;max-width:700px;margin:6px 0;font-size:15px;line-height:1.5"><b style="color:'+D.color+'">Theory</b>'+m.theory+'</div><p><b>Skill:</b> '+m.skill+'</p><p>'+m.brief+'</p>');
-  btn(o,'Begin',()=>{reset();active=true;setHud(D.name,D.color,m.title);m.build();},0,D.color);
+  const o=overlay('<h2 style="color:'+D.color+';margin:0 0 6px">'+m.title+'</h2><div class="tb2"><div class="th" style="--c:'+D.color+'"><div class="thh" style="color:'+D.color+'">📘 Theory</div>'+m.theory+'</div><div class="goal" style="border-color:'+D.color+'"><b>🎯 Skill:</b> '+m.skill+'</div><div class="goal2">'+m.brief+'</div></div>');
+  o.classList.add('ovt');
+  const go=()=>{reset();active=true;setHud(D.name,D.color,m.title);const rb=document.createElement('button');rb.textContent='↻ Restart this mission';rb.title='Start this mission again if you get stuck';rb.style.cssText='margin-left:auto;background:#fff1;color:#fff;border:1px solid #fff5;border-radius:8px;padding:4px 12px;font:600 13px system-ui;cursor:pointer';rb.onclick=go;hud.append(rb);m.build();};
+  btn(o,'Begin',go,0,D.color);
   btn(o,'Back',()=>dayScreen(m.day),1);
+  const foot=document.createElement('div');foot.className='tfoot';o.append(foot);[...o.querySelectorAll(':scope > button')].reverse().forEach(x=>foot.prepend(x)||0);
+  const bs=[...foot.querySelectorAll('button')].sort((x,y)=>x.textContent==='Back'?-1:1);bs.forEach(x=>foot.append(x));
 }
 function finishMission(earned,total,lines){
   active=false;const m=curM,D=DAYS[m.day-1];
@@ -386,6 +404,9 @@ function Dialog(parent,title,html,buttons){
   buttons.forEach(b=>{const x=document.createElement('button');x.textContent=b.t;x.onclick=()=>{d.remove();if(b.fn)b.fn();};f.append(x);});
   return d;
 }
+
+/* Font dialog that cannot trap the student: OK is a mistake, so it counts an error and the dialog opens again */
+function FontDlg(parent,onCancel,onWrong){const show=()=>Dialog(parent,'Font','<i>Font dialog box</i><br><br><small>Click Cancel to close this dialog box.</small>',[{t:'OK',fn:()=>{onWrong();show();}},{t:'Cancel',fn:onCancel}]);show();}
 let _nid=0;
 function N(name,type,kids){return{id:++_nid,name:name,type:type||'folder',kids:(!type||type==='folder')?(kids||[]):null,parent:null};}
 function link(n,p){n.parent=p||null;if(n.kids)n.kids.forEach(k=>link(k,n));return n;}
@@ -398,10 +419,11 @@ function clone(n){const c=N(n.name,n.type,n.kids?n.kids.map(clone):null);if(c.ki
 function addTo(dest,n){let nm=n.name,i=1;while(dest.kids.some(k=>k.name===nm&&k.type===n.type))nm=n.name+' - Copy'+(i>1?' ('+i+')':''),i++;n.name=nm;n.parent=dest;dest.kids.push(n);}
 function removeNode(n){if(n.parent)n.parent.kids=n.parent.kids.filter(k=>k!==n);}
 function Explorer(body,root,opt){
-  const ex={cwd:opt.start||root,sel:new Set(),clip:null,hist:[],view:'medium'};
+  const ex={cwd:opt.start||root,sel:new Set(),clip:null,hist:[],view:'medium',ops:[],pasting:false};
   const on=(e,d)=>{if(opt.on)opt.on(e,d,ex);};
   body.innerHTML='';
-  const tb=el('tb',body),bk=el('bk',tb,'button'),up=el('bk',tb,'button'),addr=el('addr',tb);
+  const tb=el('tb',body),bk=el('bk',tb,'button'),up=el('bk',tb,'button'),addr=el('addr',tb),newb=el('bk',tb,'button'),undob=el('bk',tb,'button');
+  newb.textContent='＋ New';newb.title='New';undob.textContent='↶ Undo';undob.title='Undo the last change (Ctrl + Z)';css(newb,{width:'auto',padding:'0 10px',fontSize:'13px',fontWeight:'700',border:'1px solid #c9d3ea',background:'#fff'});css(undob,{width:'auto',padding:'0 10px',fontSize:'13px',fontWeight:'700',border:'1px solid #c9d3ea',background:'#fff'});
   bk.textContent='←';bk.title='Back';up.textContent='↑';up.title='Up one level';
   const xp=el('xp',body);xp.style.height='calc(100% - 38px)';
   const nav=el('nav',xp),files=el('files',xp);
@@ -414,8 +436,13 @@ function Explorer(body,root,opt){
   function dropInto(dest){return{accept:(nodes,copy)=>{
     nodes=nodes.filter(n=>!inside(dest,n)&&n.parent!==dest||copy&&!inside(dest,n));
     if(!nodes.length)return false;ex.transfer(nodes,dest,copy);return true;}};}
-  ex.transfer=(nodes,dest,copy)=>{const out=[];nodes.forEach(n=>{if(copy){const c=clone(n);addTo(dest,c);out.push(c);}else{removeNode(n);addTo(dest,n);out.push(n);}});
+  ex.transfer=(nodes,dest,copy)=>{const out=[],rec=[];nodes.forEach(n=>{if(copy){const c=clone(n);addTo(dest,c);out.push(c);rec.push({n:c});}else{rec.push({n,par:n.parent,idx:n.parent?n.parent.kids.indexOf(n):0,nm:n.name});removeNode(n);addTo(dest,n);out.push(n);}});
+    ex.ops.push(()=>{rec.slice().reverse().forEach(r=>{removeNode(r.n);if(r.par){r.n.name=r.nm;r.n.parent=r.par;r.par.kids.splice(r.idx,0,r.n);}});});
     ex.sel.clear();render();on(copy?'copy':'move',{nodes:out,dest});};
+  ex.undo=()=>{const o=ex.ops.pop();if(!o){ex.toast('Nothing to undo.');return false;}o();ex.sel.clear();render();on('undo');return true;};
+  ex.toast=m=>{const t=el('',body);t.textContent=m;css(t,{position:'absolute',left:'50%',bottom:'14px',transform:'translateX(-50%)',background:'#1b2a4e',color:'#fff',padding:'8px 16px',borderRadius:'10px',font:'600 13px system-ui',zIndex:20,boxShadow:'0 4px 14px #0005'});setTimeout(()=>t.remove(),2600);};
+  undob.onclick=()=>ex.undo();
+  newb.onclick=e=>{const r=newb.getBoundingClientRect(),q=pos(e);ctxMenu(q.x,q.y+14,[{t:'Folder',fn:()=>ex.create('folder')},{t:'Microsoft Word Document',fn:()=>ex.create('docx')}]);};
   function render(){
     addr.textContent=(function p(n){return(n.parent?p(n.parent)+' › ':'')+n.name;})(ex.cwd);
     nav.innerHTML='';files.innerHTML='';geo=[];
@@ -476,15 +503,15 @@ function Explorer(body,root,opt){
   ex.rename=(n,isNew)=>{
     render();const g=geo.find(x=>x.n===n);if(!g)return;const lb=g.d.querySelector('.lb');lb.innerHTML='';
     const inp=document.createElement('input');inp.value=n.name;lb.append(inp);inp.focus();inp.select();let done=false;
-    const fin=ok=>{if(done)return;done=true;const old=n.name,v=inp.value.trim();if(ok&&v&&v!==old)n.name=v;ex.sel=new Set([n]);render();
+    const fin=ok=>{if(done)return;done=true;const old=n.name,v=inp.value.trim();if(ok&&v&&v!==old){n.name=v;if(!isNew)ex.ops.push(()=>{n.name=old;});}ex.sel=new Set([n]);render();
       if(isNew)on('new',n);else if(n.name!==old)on('rename',{node:n,old});};
     inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')fin(true);else if(e.key==='Escape')fin(false);};
     inp.onblur=()=>fin(true);inp.onpointerdown=e=>e.stopPropagation();
   };
-  ex.create=(type)=>{const n=N(type==='folder'?'New folder':'New Microsoft Word Document',type);addTo(ex.cwd,n);ex.rename(n,true);};
-  ex.del=nodes=>{nodes.forEach(n=>{removeNode(n);if(opt.bin)opt.bin.push(n);});ex.sel.clear();render();on('delete',nodes);};
+  ex.create=(type)=>{const n=N(type==='folder'?'New folder':'New Microsoft Word Document',type);addTo(ex.cwd,n);ex.ops.push(()=>removeNode(n));ex.rename(n,true);};
+  ex.del=nodes=>{const rec=nodes.map(n=>({n,par:n.parent,idx:n.parent?n.parent.kids.indexOf(n):0}));nodes.forEach(n=>{removeNode(n);if(opt.bin)opt.bin.push(n);});ex.ops.push(()=>{rec.slice().reverse().forEach(r=>{if(opt.bin){const i=opt.bin.indexOf(r.n);if(i>=0)opt.bin.splice(i,1);}r.n.parent=r.par;r.par.kids.splice(r.idx,0,r.n);});});ex.sel.clear();render();on('delete',nodes);};
   ex.copy=(nodes,cut)=>{ex.clip={nodes:nodes.slice(),cut:!!cut};render();on(cut?'cut':'copy-clip',nodes);};
-  ex.paste=()=>{if(!ex.clip)return;const c=ex.clip;if(c.cut){ex.transfer(c.nodes,ex.cwd,false);ex.clip=null;}else ex.transfer(c.nodes,ex.cwd,true);on('paste',{dest:ex.cwd});};
+  ex.paste=()=>{if(!ex.clip)return;const c=ex.clip;ex.pasting=true;if(c.cut){ex.transfer(c.nodes,ex.cwd,false);ex.clip=null;}else ex.transfer(c.nodes,ex.cwd,true);ex.pasting=false;on('paste',{dest:ex.cwd});};
   /* --- menú contextual --- */
   files.oncontextmenu=e=>{
     e.preventDefault();const p=pos(e),it=e.target.closest('.fi');
@@ -506,6 +533,7 @@ function Explorer(body,root,opt){
     else if(e.ctrlKey&&e.key==='c'&&nodes.length)ex.copy(nodes,false);
     else if(e.ctrlKey&&e.key==='x'&&nodes.length)ex.copy(nodes,true);
     else if(e.ctrlKey&&e.key==='v')ex.paste();
+    else if(e.ctrlKey&&e.key==='z'){e.preventDefault();ex.undo();}
     else if(e.ctrlKey&&e.key==='a'){e.preventDefault();ex.cwd.kids.forEach(k=>ex.sel.add(k));render();notifySel();}
   });
   render();return ex;
@@ -965,16 +993,15 @@ reg({id:'2b',day:2,title:'Mover archivos con el explorador',skill:'Doble clic, a
   Explorer(w.body,root,{on:(ev,d,ex)=>{
     const c=T.cur;
     if(ev==='baddrop'){T.err();return;}
-    if(ev==='navigate'){if(c===0&&d===ib)T.hit(0);else if(c===6&&d===docs)T.hit(6);}
-    else if(ev==='move'||ev==='copy'){
-      if(c===1&&has(pres,'Pitch'))T.hit(1);
-      else if(c===3&&has(pics,'Logo')&&has(pics,'Team'))T.hit(3);
-      else if(c===5&&docs.kids.length===4)T.hit(5);
+    if(ev==='navigate'){if(c===0&&d===ib)T.hit(0);else if(c===6&&d===docs)T.hit(6);return;}
+    if(ev==='select'){if(c===2&&d.length===2&&d.every(n=>n.name==='Logo'||n.name==='Team'))T.hit(2);return;}
+    if(ev==='band'){if(c===4&&d.length===3&&d.every(n=>n.type==='docx'))T.hit(4);return;}
+    if(['move','copy','delete','rename','new','paste'].includes(ev)){
+      if(c===1&&ev==='move'&&has(pres,'Pitch'))T.hit(1);
+      else if(c===3&&ev==='move'&&has(pics,'Logo')&&has(pics,'Team'))T.hit(3);
+      else if(c===5&&ev==='move'&&docs.kids.length===4)T.hit(5);
       else if(c===7&&ev==='copy'&&has(bak,'Report')&&has(docs,'Report'))T.hit(7);
-      else if(c===7&&ev==='move'){T.err();}
-    }
-    else if(ev==='select'){if(c===2&&d.length===2&&d.every(n=>n.name==='Logo'||n.name==='Team'))T.hit(2);}
-    else if(ev==='band'){if(c===4&&d.length===3&&d.every(n=>n.type==='docx'))T.hit(4);}
+      if(T.cur===c){T.err();ex.undo();ex.toast('That is not what the task asks. Your last change was undone, try again.');}}
   },start:root});
  }});
 const P1='Our company sells school supplies to local families. Every sale must create profit for the chapter.';
@@ -1020,13 +1047,17 @@ reg({id:'3b',day:3,title:'Menú contextual en el explorador',skill:'Rename, New,
    {t:'Click the <b>Back</b> (←) button.',pts:1},
    {t:'Right-click <b>Old_Draft.docx</b> and click <b>Delete</b>.',pts:2}]);
   const w=Win({lock:true,title:'File Explorer',icon:'📁',x:60,y:30,w:880,h:500,fixed:true,noMax:true});
-  Explorer(w.body,root,{start:cf,bin,on:(ev,d)=>{const c=T.cur;
-    if(ev==='rename'){if(c===0){if(d.node.type==='docx'&&d.node.name==='Letter_Sales')T.hit(0);else T.err();}}
-    else if(ev==='new'){if(c===1){if(isF(d)&&d.name==='Receipts')T.hit(1);else T.err();}}
-    else if(ev==='copy-clip'){if(c===2){if(d[0].name==='Flyer')T.hit(2);else T.err();}}
-    else if(ev==='navigate'){const r=find(root,n=>n.name==='Receipts');if(c===3&&d===r)T.hit(3);else if(c===5&&d===cf)T.hit(5);}
-    else if(ev==='paste'){const r=find(root,n=>n.name==='Receipts');if(c===4&&r.kids.some(k=>k.name==='Flyer'))T.hit(4);}
-    else if(ev==='delete'){if(c===6){if(d.some(n=>n.name==='Old_Draft'))T.hit(6);else T.err();}}
+  Explorer(w.body,root,{start:cf,bin,on:(ev,d,ex)=>{const c=T.cur;
+    const R=()=>find(root,n=>n.name==='Receipts');
+    if(ev==='copy-clip'){if(c===2){if(d[0].name==='Flyer')T.hit(2);else T.err();}return;}
+    if(ev==='navigate'){if(c===3&&d===R())T.hit(3);else if(c===5&&d===cf)T.hit(5);return;}
+    if((ev==='copy'||ev==='move')&&ex.pasting)return;
+    if(['rename','new','delete','paste','copy','move'].includes(ev)){
+      if(ev==='rename'&&c===0&&d.node.type==='docx'&&d.node.name==='Letter_Sales')T.hit(0);
+      else if(ev==='new'&&c===1&&isF(d)&&d.name==='Receipts'&&d.parent===cf)T.hit(1);
+      else if(ev==='paste'&&c===4&&R()&&R().kids.some(k=>k.name==='Flyer'))T.hit(4);
+      else if(ev==='delete'&&c===6&&d.some(n=>n.name==='Old_Draft'))T.hit(6);
+      if(T.cur===c){T.err();ex.undo();ex.toast('That is not what the task asks. Your last change was undone, try again.');}}
   }});
  }});
 reg({id:'3c',day:3,title:'Clic derecho en Word',skill:'Corregir ortografía, copiar, pegar y abrir un cuadro de diálogo desde el menú contextual.',
@@ -1048,7 +1079,7 @@ reg({id:'3c',day:3,title:'Clic derecho en Word',skill:'Corregir ortografía, cop
     else if(ev==='spell'){if(c===0)T.hit(0);}
     else if(ev==='copy'){if(c===1){if(t==='Friday')T.hit(1);else T.err();}}
     else if(ev==='paste'){if(c===2)T.hit(2);}
-    else if(ev==='fontdlg'){if(c===3&&last===PB){T.hit(3);Dialog(w.body,'Font','<i>Font dialog box</i>',[{t:'OK',fn:()=>T.err()},{t:'Cancel',fn:()=>T.hit(4)}]);}else if(c===3)T.err();}});
+    else if(ev==='fontdlg'){if(c===3&&last===PB){T.hit(3);FontDlg(w.body,()=>T.hit(4),()=>T.err());}else if(c===3)T.err();}});
  }});
 /* ===== DÍA 4 ===== */
 reg({id:'4a',day:4,title:'Mover y cambiar el tamaño de ventanas',skill:'Mover, redimensionar, maximizar, restaurar y minimizar una ventana de Windows 11.',
@@ -1182,7 +1213,7 @@ function WordKeys(wa,w,cb,useUndo){
 const KTH='<table class="rs" style="width:100%;font-size:13px"><tr><td>Ctrl+A</td><td>Select all</td><td>Ctrl+B</td><td>Bold</td></tr><tr><td>Ctrl+I</td><td>Italic</td><td>Ctrl+U</td><td>Underline</td></tr><tr><td>Ctrl+E</td><td>Center</td><td>Ctrl+L</td><td>Left</td></tr><tr><td>Ctrl+R</td><td>Right</td><td>Ctrl+J</td><td>Justify</td></tr></table>';
 function wordShort(title,tasks,scn,useUndo,handler,html){
   stage.append(el('wall'));const T=Tasks(scn,tasks);
-  const w=Win({title:title,icon:'🟦',x:80,y:30,w:840,h:540,fixed:true,noMax:true});
+  const w=Win({lock:true,title:title,icon:'🟦',x:80,y:30,w:840,h:540,fixed:true,noMax:true});
   const wa=WordApp(w.body,html||'<p>'+P1+'</p><p>'+P2+'</p><p>'+P3+'</p>');
   WordKeys(wa,w,(ev,t)=>handler(T,ev,t,wa),useUndo);
   PageDoc(wa.page,(ev,t)=>{if(ev==='select'&&t&&handler.sel)handler.sel(T,t);});
@@ -1303,18 +1334,24 @@ reg({id:'int',build:()=>{
 /* --- Ports --- */
 reg({id:'prt',build:()=>{
   grid();
-  const P=[['power','Power',100,170,150,70,'p_power'],['lan','LAN',280,170,70,60,'p_lan'],['usb3','USB 3.0',390,172,84,34,'p_usb',1],['usb2','USB 2.0',390,222,84,34,'p_usb',0],['aux','Aux 3.5 mm',510,170,50,50,'p_aux'],['vga','VGA',600,170,130,50,'p_vga'],['hdmi','HDMI',770,170,100,34,'p_hdmi'],['dp','DisplayPort',770,250,100,34,'p_dp']];
-  const panel=el('');css(panel,{position:'absolute',left:'40px',top:'120px',width:'920px',height:'250px',background:'linear-gradient(#d5dae6,#b9c1d3)',border:'4px solid #6f7a94',borderRadius:'10px',boxShadow:'inset 0 2px 8px #0003'});
-  const psuG=box('',60,252,150,100,{},stage);psuG.innerHTML='<svg viewBox="0 0 150 100" style="width:100%;height:100%"><circle cx="75" cy="50" r="46" fill="#9aa3b8" stroke="#6f7a94" stroke-width="3"/>'+[14,24,34,44].map(r=>'<circle cx="75" cy="50" r="'+r+'" fill="none" stroke="#5a6278" stroke-width="2.5"/>').join('')+'<circle cx="75" cy="50" r="6" fill="#5a6278"/></svg>';
-  let sl='';for(let i=0;i<5;i++)sl+='<rect x="'+(i*30)+'" y="0" width="22" height="86" rx="2" fill="#aab3c6" stroke="#6f7a94" stroke-width="2"/><rect x="'+(i*30+6)+'" y="8" width="10" height="3" fill="#6f7a94"/><rect x="'+(i*30+6)+'" y="75" width="10" height="3" fill="#6f7a94"/>';
-  const slots=box('',280,264,150,86,{},stage);slots.innerHTML='<svg viewBox="0 0 150 86" style="width:100%;height:100%">'+sl+'</svg>';
-  const vents=box('',480,285,240,60,{},stage);vents.innerHTML='<svg viewBox="0 0 240 60" style="width:100%;height:100%">'+Array.from({length:8},(_,i)=>'<rect x="0" y="'+(i*8)+'" width="240" height="4" rx="2" fill="#8a93a8"/>').join('')+'</svg>';
-  const lb=el('');css(lb,{position:'absolute',left:'0',right:'0',top:'376px',textAlign:'center',color:'#5a6a92',fontWeight:'700'});lb.textContent='Back of the tower';
+  const P=[['power','Power',326,492,126,58,'p_power'],['lan','LAN',318,112,70,60,'p_lan'],['usb3','USB 3.0',410,52,84,34,'p_usb',1],['usb2','USB 2.0',318,52,84,34,'p_usb',0],['aux','Aux 3.5 mm',410,116,50,50,'p_aux'],['vga','VGA',318,204,130,50,'p_vga'],['hdmi','HDMI',506,52,80,28,'p_hdmi'],['dp','DisplayPort',330,310,100,34,'p_dp']];
+  const R=(x,y,w,h,st)=>{const d=el('');css(d,Object.assign({position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px'},st));return d;};
+  R(280,14,440,566,{background:'linear-gradient(#cfd5e3,#aeb7cc)',border:'4px solid #6f7a94',borderRadius:'12px',boxShadow:'0 8px 24px #0003,inset 0 2px 8px #0003',boxSizing:'border-box'});
+  R(300,34,300,246,{background:'linear-gradient(#9aa3b8,#8791a8)',border:'3px solid #5a6278',borderRadius:'6px',boxSizing:'border-box',boxShadow:'inset 0 2px 6px #0004'});
+  R(300,292,300,92,{background:'linear-gradient(#c7cddb,#aab3c6)',border:'3px solid #5a6278',borderRadius:'4px',boxSizing:'border-box'});
+  const fan=R(612,40,88,88,{});fan.innerHTML='<svg viewBox="0 0 88 88" style="width:100%;height:100%"><circle cx="44" cy="44" r="41" fill="#9aa3b8" stroke="#6f7a94" stroke-width="3"/>'+[12,22,32].map(r=>'<circle cx="44" cy="44" r="'+r+'" fill="none" stroke="#5a6278" stroke-width="2.5"/>').join('')+'<circle cx="44" cy="44" r="5" fill="#5a6278"/></svg>';
+  let sl='';for(let i=0;i<5;i++)sl+='<rect x="'+(i*48)+'" y="0" width="40" height="70" rx="2" fill="#aab3c6" stroke="#6f7a94" stroke-width="2"/><rect x="'+(i*48+15)+'" y="8" width="10" height="3" fill="#6f7a94"/><rect x="'+(i*48+15)+'" y="58" width="10" height="3" fill="#6f7a94"/>';
+  const slots=R(330,396,240,70,{});slots.innerHTML='<svg viewBox="0 0 240 70" style="width:100%;height:100%">'+sl+'</svg>';
+  const vents=R(630,160,64,290,{});vents.innerHTML='<svg viewBox="0 0 64 290" style="width:100%;height:100%">'+Array.from({length:12},(_,i)=>'<rect x="0" y="'+(i*24)+'" width="64" height="8" rx="4" fill="#8a93a8"/>').join('')+'</svg>';
+  R(300,478,400,88,{background:'linear-gradient(#bfc6d6,#a1aabf)',border:'3px solid #5a6278',borderRadius:'6px',boxSizing:'border-box'});
+  const psuf=R(580,486,104,72,{});psuf.innerHTML='<svg viewBox="0 0 104 72" style="width:100%;height:100%"><circle cx="52" cy="36" r="34" fill="#9aa3b8" stroke="#6f7a94" stroke-width="3"/>'+[8,16,24].map(r=>'<circle cx="52" cy="36" r="'+r+'" fill="none" stroke="#5a6278" stroke-width="2.5"/>').join('')+'<circle cx="52" cy="36" r="4" fill="#5a6278"/></svg>';
+  const sw=R(480,500,60,44,{background:'#2a2f3d',border:'3px solid #555e75',borderRadius:'6px',boxSizing:'border-box'});sw.innerHTML='<div style="margin:5px auto;width:24px;height:28px;background:#e9ecf5;border-radius:3px"></div>';
+  const lb=el('');css(lb,{position:'absolute',left:'0',right:'0',top:'584px',textAlign:'center',color:'#5a6a92',fontWeight:'700'});lb.textContent='Back of the tower';
   const ask={power:'the <b>Power</b> port (gives the computer electricity through the power supply)',lan:'the <b>LAN</b> port (RJ45, wired Internet)',usb3:'the <b>USB 3.0</b> port (it is blue)',aux:'the <b>Aux 3.5 mm</b> port (audio output for headphones and speakers)',vga:'the <b>VGA</b> port (analog video, no audio)',hdmi:'the <b>HDMI</b> port (video and audio)',dp:'the <b>DisplayPort</b> (video and audio for the monitor)'};
   const seq=['power','lan','usb3','aux','vga','hdmi','dp'];
   const T=Tasks('You are looking at the back of a tower. Ports connect peripherals to the computer.',seq.map(k=>({t:'Click '+ask[k]+'.',pts:1})));
   P.forEach(p=>{const d=el('');d.dataset.id=p[0];css(d,{position:'absolute',left:p[2]+'px',top:p[3]+'px',width:p[4]+'px',height:p[5]+'px',cursor:'pointer'});d.innerHTML=art(p[6],p[7]);
-    const l=el('ro');l.textContent=p[1];css(l,{position:'absolute',left:p[2]-20+'px',top:p[3]+p[5]+4+'px',width:p[4]+40+'px',textAlign:'center',fontSize:'12px',fontWeight:'700',display:'none',color:'#1b2540'});d._l=l;});
+    const l=el('ro');l.textContent=p[1];css(l,{position:'absolute',left:p[2]-20+'px',top:p[3]+p[5]+4+'px',width:p[4]+40+'px',textAlign:'center',fontSize:'12px',fontWeight:'800',display:'none',color:'#fff',textShadow:'0 1px 3px #000'});if(p[0]==='power'||p[0]==='dp'){l.style.color='#1b2540';l.style.textShadow='none';}d._l=l;});
   stage.onpointerdown=e=>{const t=e.target.closest('[data-id]');if(!t)return;const i=T.cur;if(i>=seq.length)return;
     if(t.dataset.id===seq[i]){t._l.style.display='';T.hit(i);}else T.err();};
 }});
@@ -1347,7 +1384,7 @@ reg({id:'rib',build:()=>{
   const w=Win({lock:true,title:'Document1 - Word',icon:'🟦',x:80,y:30,w:840,h:540,fixed:true,noMax:true});let wa;
   wa=WordApp(w.body,'<p>Blank document</p>',wordRibbon(),b=>{const c=T.cur;if(c>=seq.length)return;const s=seq[c];
     if(s.k===b.type&&s.id===b.id){
-      if(b.id==='fontdlg'){T.hit(c);Dialog(w.body,'Font','<i>Font dialog box</i>',[{t:'OK',fn:()=>T.err()},{t:'Cancel',fn:()=>T.hit(6)}]);return;}T.hit(c);}else if(c!==6)T.err();});
+      if(b.id==='fontdlg'){T.hit(c);FontDlg(w.body,()=>T.hit(6),()=>T.err());return;}T.hit(c);}else if(c!==6)T.err();});
 }});
 /* ===== MATCH GAMES, KEYBOARD AND SHORTCUT LESSONS ===== */
 const K=(...ks)=>ks.map(k=>'<span class="kc">'+k+'</span>').join('<b>+</b>');
@@ -1360,14 +1397,14 @@ function matchGame(o){
   const tr=el('');css(tr,{position:'absolute',left:'0',right:'0',top:trayTop-6+'px',bottom:'0',background:'#dfe6f5',borderTop:'3px solid #b7c3e0'});
   P.slice().sort(()=>Math.random()-.5).forEach((p,i)=>{
     const it=el('item mcard'),row=Math.floor(i/5),col=i%5;
-    css(it,{width:'124px',height:'98px',left:30+col*190+'px',top:trayTop+row*104+'px'});
-    it.innerHTML='<div class="ca" style="width:108px;height:62px">'+p.card+'</div><div class="cn">'+(p.name||'')+'</div>';
+    css(it,{width:'150px',height:'98px',left:30+col*190+'px',top:trayTop+row*104+'px'});
+    it.innerHTML='<div class="ca" style="width:136px;height:62px">'+p.card+'</div><div class="cn">'+(p.name||'')+'</div>';
     dragItem(it,(cx,cy)=>{
       const d=defs.find(x=>cx>x.offsetLeft&&cx<x.offsetLeft+x.offsetWidth&&cy>x.offsetTop&&cy<x.offsetTop+x.offsetHeight);
       if(!d)return false;
       if(d._k===p.k&&!d.classList.contains('ok')){
-        css(it,{left:d.offsetLeft+8+'px',top:d.offsetTop+4+'px',width:'106px',height:bh-8+'px'});
-        const ca=it.querySelector('.ca');css(ca,{width:'94px',height:Math.max(26,bh-8-20)+'px'});
+        css(it,{left:d.offsetLeft+8+'px',top:d.offsetTop+4+'px',width:'134px',height:bh-8+'px'});
+        const ca=it.querySelector('.ca');css(ca,{width:'122px',height:Math.max(26,bh-8-20)+'px'});
         it.classList.add('locked');d.classList.add('ok');placed++;if(placed===n)T.hit(0);return true;}
       T.err();return false;});
   });
@@ -1488,15 +1525,13 @@ mreg('mWS1','Match: Word shortcuts (edit and file)','Match each editing and file
  {k:'h',card:K('Ctrl','H'),def:'Replace: finds a word in the text and changes it for another.'},
  {k:'s',card:K('Ctrl','S'),def:'Save: keeps your changes under the same name.'},
  {k:'f12',card:KC('F12'),def:'Save As: saves a copy, or saves in another format.'}]);
-mreg('mWS2','Match: Word shortcuts (alignment and Format Painter)','Match each alignment and Format Painter shortcut with its action.',
- '<ul><li>The <b>Paragraph</b> group aligns the text: left, center, right or justified.</li><li>The <b>Format Painter</b> copies the format of a text and applies it to another text.</li></ul>',
- 'Drag each shortcut onto its action.','You are learning the alignment and Format Painter shortcuts of Word 2019.',[
+mreg('mWS2','Match: Word shortcuts (alignment)','Match each alignment shortcut with its action.',
+ '<ul><li>The <b>Paragraph</b> group aligns the text: left, center, right or justified.</li><li>The alignment shortcuts work on the <b>paragraph</b> where the cursor is, or on all the selected paragraphs.</li></ul>',
+ 'Drag each shortcut onto its action.','You are learning the alignment shortcuts of Word 2019.',[
  {k:'l',card:K('Ctrl','L'),def:'Left alignment.'},
  {k:'e',card:K('Ctrl','E'),def:'Center alignment.'},
  {k:'r',card:K('Ctrl','R'),def:'Right alignment.'},
- {k:'j',card:K('Ctrl','J'),def:'Justify: aligns the text on both sides.'},
- {k:'fc',card:K('Alt','Ctrl','C'),def:'Format Painter: copies the format of the selected text.'},
- {k:'fv',card:K('Alt','Ctrl','V'),def:'Format Painter: applies the copied format to the selected text.'}]);
+ {k:'j',card:K('Ctrl','J'),def:'Justify: aligns the text on both sides.'}]);
 mreg('mWS3','Match: Word shortcuts (format and more)','Match each formatting, undo and print shortcut with its action.',
  '<ul><li><b>Ctrl + B</b>, <b>I</b> and <b>U</b> turn the format on and off: press them again to remove it.</li><li><b>Ctrl + Z</b> undoes the last action and <b>Ctrl + Y</b> redoes it.</li></ul>',
  'Drag each shortcut onto its action.','You are learning more Word 2019 shortcuts.',[
@@ -1580,34 +1615,29 @@ reg({id:'fmt2',title:'Enhance text: size, superscript, case, numbering and symbo
     if(typeof ev==='string'&&ev.startsWith('syminsert')&&c===7&&!pred[7]())T.err();
     while(T.cur<pred.length&&pred[T.cur]())T.hit(T.cur);});
  }});
-/* ---- Find / Replace / Format Painter ---- */
-reg({id:'fh',title:'Word shortcuts: Format Painter, Find and Replace',skill:'Copy a format with Format Painter, find and replace text, and select all with shortcuts.',
- theory:'<ul><li><b>Format Painter</b> copies the format of a text and applies it to another. Shortcuts: <b>Alt + Ctrl + C</b> copies the format and <b>Alt + Ctrl + V</b> pastes it.</li><li><b>Ctrl + F</b> opens <b>Find</b>: it looks for a word or phrase. <b>Ctrl + H</b> opens <b>Replace</b>: it finds a word and changes it for another.</li><li><b>Ctrl + A</b> selects all the text of the document.</li></ul>',
+/* ---- Find / Replace ---- */
+reg({id:'fh',title:'Word shortcuts: Find and Replace',skill:'Find text with Ctrl + F, replace it with Ctrl + H, and select all with Ctrl + A.',
+ theory:'<ul><li><b>Ctrl + F</b> opens <b>Find</b>: it looks for a word or phrase in the document.</li><li><b>Ctrl + H</b> opens <b>Replace</b>: it finds a word and changes it for another one. <b>Replace All</b> changes every match.</li><li><b>Ctrl + A</b> selects all the text of the document.</li></ul>',
  brief:'Use the keyboard shortcuts on the document. Press the keys on your real keyboard.',
  build:()=>{
-  const P1='Team Meeting Notice',P2='The next meeting is on Friday at 3:00 pm in room 12. Bring your agenda and a pen.',P3='Please confirm your attendance before the meeting starts.';
+  const P1='Team Meeting Notice',P2='The next meeting is on Friday at 3:00 pm in room 12. Bring your agenda and a pen.',P3='Please confirm your attendance before the meeting starts. The meeting on Friday is for all members.';
   wordShort('Meeting Notice - Word',[
-   {t:'Triple-click the title <b>[Team Meeting Notice]</b>.',pts:1},
-   {t:'Press <b>Alt + Ctrl + C</b> to copy its format.',pts:2},
-   {t:'Triple-click the <b>last paragraph</b>.',pts:1},
-   {t:'Press <b>Alt + Ctrl + V</b> to paste the format.',pts:2},
-   {t:'Press <b>Ctrl + F</b>, key in <b>[agenda]</b>, and click <b>Find Next</b>.',pts:2},
-   {t:'Press <b>Ctrl + H</b>. In Find what key in <b>[Friday]</b>, in Replace with key in <b>[Monday]</b>, and click <b>Replace All</b>.',pts:3},
+   {t:'Press <b>Ctrl + F</b>, key in <b>[agenda]</b>, and click <b>Find Next</b>.',pts:3},
+   {t:'Press <b>Ctrl + H</b>. In Find what key in <b>[Friday]</b>, in Replace with key in <b>[Monday]</b>, and click <b>Replace All</b>.',pts:4},
    {t:'Press <b>Ctrl + A</b> to select all the text.',pts:1}],
   'You are preparing a meeting notice in Word 2019. Use the keyboard.',false,
-  (()=>{const n=s=>s.replace(/\s+/g,' ').trim();const f=(T,ev,t)=>{const c=T.cur;
-    const map={'fp-copy':1,'fp-paste':3,'find':4,'replace':5,'selectall':6};
+  (T,ev,t)=>{const c=T.cur;
     if(ev==='nosel')return;
-    if(ev==='find-next'){if(c===4){if(t.trim().toLowerCase()==='agenda')T.hit(4);else T.err();}return;}
-    if(ev==='replace-all'){if(c===5){if(t==='Friday>Monday')T.hit(5);else T.err();}return;}
-    if(ev==='find'||ev==='replace'){if(c!==map[ev]&&!(ev==='find'&&c===4)&&!(ev==='replace'&&c===5))T.err();return;}
-    if(ev in map){if(map[ev]===c)T.hit(c);else T.err();}};
-   f.sel=(T,t)=>{const c=T.cur;if(c===0&&t===P1)T.hit(0);else if(c===2&&t===P3)T.hit(2);};return f;})(),
+    if(ev==='find'||ev==='find-cancel'||ev==='replace'||ev==='replace-cancel')return;
+    if(ev==='find-next'){if(c===0){if(String(t).trim().toLowerCase()==='agenda')T.hit(0);else T.err();}else T.err();return;}
+    if(ev==='replace-all'){if(c===1){if(t==='Friday>Monday')T.hit(1);else T.err();}else T.err();return;}
+    if(ev==='selectall'){if(c===2)T.hit(2);else T.err();return;}
+    T.err();},
   '<p style="font-weight:bold;text-align:center">'+P1+'</p><p>'+P2+'</p><p>'+P3+'</p>');
  }});
 /* ---- Windows shortcuts on the real keyboard ---- */
 reg({id:'wk',title:'Windows 11 shortcuts on your keyboard',skill:'Press the Windows 11 keyboard shortcuts on the real keyboard.',
- theory:'<ul><li><b>Win + D</b> shows the Desktop. <b>Win + E</b> opens File Explorer. <b>Win + A</b> opens Quick Settings. <b>Win + N</b> opens the clock and calendar. <b>Win + L</b> locks the PC.</li><li><b>Win + ←</b> and <b>Win + →</b> snap the window to a side. <b>Alt + Tab</b> switches windows. <b>Win + Shift + S</b> opens the Snipping Tool. <b>Ctrl + Shift + N</b> opens a private (InPrivate) window.</li><li>Press the keys on your <b>real keyboard</b>. Some shortcuts open another program: close it or press Alt + Tab to come back to the game.</li><li>For best results click <b>Full screen</b> in the mission. If your computer does not report a shortcut, a button appears after a few seconds.</li></ul>',
+ theory:(()=>{const R=(k,t)=>'<div class="kr"><span class="kk">'+k+'</span><span>'+t+'</span></div>';return '<div class="kg">'+R(K('Win','D'),'Shows the Desktop')+R(K('Win','E'),'Opens File Explorer')+R(K('Win','A'),'Opens Quick Settings')+R(K('Win','N'),'Opens the clock and calendar')+R(K('Win','L'),'Locks the PC')+R(K('Win','←'),'Snaps the window to the left')+R(K('Win','→'),'Snaps the window to the right')+R(K('Alt','Tab'),'Switches between windows')+R(K('Win','Shift','S'),'Opens the Snipping Tool')+R(K('Ctrl','Shift','N'),'Opens a private (InPrivate) window')+'</div><ul><li>Press the keys on your <b>real keyboard</b>. Some shortcuts open another program: close it or press <b>Esc</b> to come back to the game.</li><li>Click <b>Full screen</b> in the mission for best results. If your computer does not report a shortcut, a button appears after a few seconds.</li></ul>';})(),
  brief:'Press each shortcut on your real keyboard. Windows may open other windows: come back to the game each time.',
  build:()=>{
   stage.append(el('wall'));
@@ -1696,6 +1726,153 @@ reg({id:'5d',title:'Final exam (20 points)',skill:'Combine selection, shortcuts,
     else if(ev==='select'&&t==='supplies'&&T.cur===4)T.hit(4);
     else if(ev==='spell'&&T.cur===3)T.hit(3);});
  }});
+/* ===== New Mouse Control lessons: resize, drag and drop, select, scroll and sliders ===== */
+function mkBox(parent,css0,html){const d=el('',parent);css(d,css0);if(html)d.innerHTML=html;return d;}
+/* --- Resize with handles --- */
+reg({id:'rsz',title:'Resize with the handles',skill:'Select an object and drag its side and corner handles to resize it.',
+ theory:'<ul><li>Click an object to <b>select</b> it. Small white circles called <b>handles</b> appear around it.</li><li>A <b>side handle</b> (left, right, top or bottom) changes <b>only one measure</b>: the width or the height.</li><li>A <b>corner handle</b> changes the width and the height at the same time and keeps the <b>proportion</b> of the shape.</li><li>The pointer changes to a <b>double arrow</b> when you are on a handle. Press and hold the left button, drag, and release.</li><li>To <b>move</b> an object, drag it from its middle (not from a handle).</li></ul>',
+ brief:'Resize the shape with its handles. The box at the bottom left shows the current size.',
+ build:()=>{
+  grid();const cv=mkBox(stage,{position:'absolute',left:'0',top:'0',right:'0',bottom:'0'});
+  const T=Tasks('You are preparing a shape for a poster. The size box shows the width and height in inches.',[
+   {t:'Click the blue shape to select it.',pts:1},
+   {t:'Using the <b>right-center handle</b>, change the width to <b>[4.00"]</b>.',pts:2,hint:'look at the size box while you drag'},
+   {t:'Using the <b>bottom-center handle</b>, change the height to <b>[2.00"]</b>.',pts:2},
+   {t:'Using a <b>corner handle</b>, change the width to <b>[5.00"]</b>. The height must change too.',pts:2,hint:'a corner keeps the proportion'},
+   {t:'Using the <b>left-center handle</b>, change the width to <b>[3.00"]</b>.',pts:2},
+   {t:'Drag the shape (from its middle) into the orange box.',pts:1}]);
+  const gd=el('guide',cv);css(gd,{left:'660px',top:'360px',width:'300px',height:'210px'});
+  const sz=mkBox(cv,{position:'absolute',left:'16px',bottom:'14px',font:'700 16px system-ui',background:'#fff',padding:'8px 14px',borderRadius:'10px',boxShadow:'0 2px 8px #0003',color:'#1b2a4e'});
+  let ob;const upd=()=>{sz.textContent='Width '+fmtIn(ob.w)+'   Height '+fmtIn(ob.h);};
+  ob=ObjBox(cv,{cx:230,cy:210,w:128,h:80,noRotate:true,keepCorner:true,min:30,html:'<div style="width:100%;height:100%;background:linear-gradient(135deg,#4dabf7,#2f6bff);border-radius:10px"></div>',bounds:{x:40,y:40,w:920,h:520},
+   onChange:(o,k,end)=>{upd();const c=T.cur;if(k==='select'&&c===0)T.hit(0);if(!end)return;
+    const w=inch(o.w),h=inch(o.h);
+    if(k==='resize'){
+     if(c===1&&Math.abs(w-4)<=.12&&Math.abs(h-1.25)<=.12)T.hit(1);
+     else if(c===2&&Math.abs(h-2)<=.12&&Math.abs(w-4)<=.12)T.hit(2);
+     else if(c===3&&Math.abs(w-5)<=.12&&Math.abs(w/h-2)<.08)T.hit(3);
+     else if(c===4&&Math.abs(w-3)<=.12&&Math.abs(h-2.5)<=.12)T.hit(4);
+     else if(c>=1&&c<=4)T.err();}
+    if(k==='move'&&c===5){if(o.cx>660&&o.cx<960&&o.cy>360&&o.cy<570)T.hit(5);else T.err();}}});
+  upd();
+ }});
+/* --- Drag and drop --- */
+reg({id:'dnd',title:'Drag and drop',skill:'Drag a file and drop it onto the correct folder or the Recycle Bin.',
+ theory:'<ul><li><b>Drag and drop</b> means: <b>press</b> the left button on an object, <b>hold</b> it, <b>move</b> the pointer to the destination and <b>release</b>.</li><li>Release only when the destination is <b>highlighted</b> or the pointer is over it. If you release in the wrong place, the object goes back.</li><li>Dragging a file to a folder <b>moves</b> it. Dragging a file to the <b>Recycle Bin</b> deletes it.</li><li>Use the file type (the icon and the extension) to choose the right folder.</li></ul>',
+ brief:'Drag each file to the folder named in the task bar.',
+ build:()=>{
+  grid();
+  const F=[['Report.docx','📄','#2f6bff',60,40],['Photo.jpg','🖼️','#2b9a54',270,40],['Song.mp3','🎵','#c2255c',480,40],['OldDraft.tmp','📃','#868e96',690,40]];
+  const D=[['Documents','📁',60,330,'#2f6bff'],['Pictures','📁',270,330,'#2b9a54'],['Music','📁',480,330,'#c2255c'],['Recycle Bin','🗑️',730,330,'#e03131']];
+  const T=Tasks('You are organizing the files on your desktop. Drag each file to the right place.',[
+   {t:'Drag <b>[Report.docx]</b> to the <b>Documents</b> folder.',pts:2},{t:'Drag <b>[Photo.jpg]</b> to the <b>Pictures</b> folder.',pts:2},
+   {t:'Drag <b>[Song.mp3]</b> to the <b>Music</b> folder.',pts:2},{t:'Drag <b>[OldDraft.tmp]</b> to the <b>Recycle Bin</b>.',pts:2}]);
+  const dz=D.map(d=>{const b=mkBox(stage,{position:'absolute',left:d[2]+'px',top:d[3]+'px',width:'190px',height:'150px',border:'3px dashed '+d[4],borderRadius:'16px',background:'#ffffffcc',textAlign:'center',font:'700 20px system-ui',color:d[4],paddingTop:'22px',boxSizing:'border-box'},'<div style="font-size:54px">'+d[1]+'</div>'+d[0]);return{b,x:d[2],y:d[3],n:d[0]};});
+  F.forEach((f,i)=>{const it=mkBox(stage,{position:'absolute',left:f[3]+'px',top:f[4]+'px',width:'170px',height:'120px',background:'#fff',border:'3px solid '+f[2],borderRadius:'14px',textAlign:'center',font:'700 17px system-ui',color:'#1b2a4e',paddingTop:'10px',boxSizing:'border-box',cursor:'grab',zIndex:5,touchAction:'none'},'<div style="font-size:46px">'+f[1]+'</div>'+f[0]);
+   it.classList.add('item');
+   dragItem(it,(cx,cy)=>{const z=dz.find(d=>cx>d.x&&cx<d.x+190&&cy>d.y&&cy<d.y+150);if(!z){return false;}
+    if(T.cur===i&&z.n===['Documents','Pictures','Music','Recycle Bin'][i]){css(it,{left:z.x+10+'px',top:z.y+(i===3?20:30)+'px',transform:'scale(.55)',opacity:'.9'});it.classList.add('locked');T.hit(i);return true;}
+    T.err();return false;});});
+ }});
+/* --- Rubber-band selection and Ctrl+click --- */
+reg({id:'sel',title:'Select several icons',skill:'Drag a selection box and use Ctrl + click to add or remove icons.',
+ theory:'<ul><li>To select <b>one</b> icon, click it. To select <b>several neighbors</b>, click on an empty area and <b>drag a box</b> around them (a <b>selection box</b>). Every icon touched by the box is selected.</li><li>To select icons that are <b>not together</b>, hold the <b>Ctrl</b> key and click each one.</li><li>To <b>remove</b> one icon from the selection, hold <b>Ctrl</b> and click it again.</li><li>To <b>deselect everything</b>, click on an empty area.</li></ul>',
+ brief:'Select the icons as the task bar says. Selected icons turn blue.',
+ build:()=>{
+  grid();const cv=mkBox(stage,{position:'absolute',left:'0',top:'0',right:'0',bottom:'0'});
+  const IC=[['Report.docx','📄',0,0],['Notice.docx','📄',1,0],['Agenda.docx','📄',0,1],['Minutes.docx','📄',1,1],['Photo.jpg','🖼️',2,0],['Song.mp3','🎵',3,0],['Video.mp4','🎬',2,1],['Logo.png','🖼️',3,1],['Notes.txt','📝',0,2],['Backup','📁',1,2],['Slides.pptx','📊',2,2],['Letter.pdf','📕',3,2]];
+  const DOC=['Report.docx','Notice.docx','Agenda.docx','Minutes.docx'];
+  const T=Tasks('You are cleaning up the desktop before a school event.',[
+   {t:'Click on an empty area and drag a <b>selection box</b> around the four Word documents (<b>.docx</b> files), and nothing else.',pts:3,hint:'start the box in the empty space left of the icons and release after the last document'},
+   {t:'Hold <b>Ctrl</b> and click <b>[Photo.jpg]</b> to add it to the selection.',pts:2},
+   {t:'Hold <b>Ctrl</b> and click <b>[Notice.docx]</b> to remove it from the selection.',pts:2},
+   {t:'Click on an <b>empty area</b> to deselect everything.',pts:1},
+   {t:'Click <b>[Song.mp3]</b> to select only that icon.',pts:1}]);
+  const els={};const selSet=new Set();
+  IC.forEach(i=>{const d=mkBox(cv,{position:'absolute',left:90+i[2]*210+'px',top:50+i[3]*185+'px',width:'120px',height:'120px',textAlign:'center',font:'600 15px system-ui',color:'#1b2a4e',paddingTop:'10px',boxSizing:'border-box',borderRadius:'10px',border:'2px solid transparent',cursor:'default'},'<div style="font-size:52px;line-height:1.1">'+i[1]+'</div>'+i[0]);d._n=i[0];els[i[0]]=d;});
+  const paint=()=>Object.values(els).forEach(d=>{const s=selSet.has(d._n);d.style.background=s?'#cfe0ff':'';d.style.borderColor=s?'#2f6bff':'transparent';});
+  const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+  const cur=()=>[...selSet];
+  const check=()=>{const c=T.cur;
+   if(c===1&&same(cur(),[...DOC,'Photo.jpg']))T.hit(1);
+   else if(c===2&&same(cur(),['Report.docx','Agenda.docx','Minutes.docx','Photo.jpg']))T.hit(2);
+   else if(c===3&&!selSet.size)T.hit(3);
+   else if(c===4&&same(cur(),['Song.mp3']))T.hit(4);};
+  Object.values(els).forEach(d=>{d.onpointerdown=e=>{e.stopPropagation();const c=T.cur;
+    if(e.ctrlKey){if(selSet.has(d._n))selSet.delete(d._n);else selSet.add(d._n);paint();
+      if(c===1||c===2){const before=c;check();if(T.cur===before)T.err();}else if(c<5&&c!==0)T.err();else if(c===0)T.err();return;}
+    selSet.clear();selSet.add(d._n);paint();if(c===4)check();else if(c<4)T.err();};});
+  cv.onpointerdown=e=>{if(e.target!==cv)return;const c=T.cur;const p0=pos(e);const keepCtrl=e.ctrlKey;if(!keepCtrl){selSet.clear();paint();}
+   const bx=mkBox(cv,{position:'absolute',border:'2px solid #2f6bff',background:'#2f6bff33',pointerEvents:'none',left:p0.x+'px',top:p0.y+'px',width:'0',height:'0',zIndex:9});
+   cv.setPointerCapture(e.pointerId);let moved=0;
+   cv.onpointermove=m=>{const q=pos(m);const x=Math.min(p0.x,q.x),y=Math.min(p0.y,q.y),w=Math.abs(q.x-p0.x),h=Math.abs(q.y-p0.y);moved=Math.max(moved,w+h);css(bx,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+    Object.values(els).forEach(d=>{const L=d.offsetLeft,Tp=d.offsetTop;const hit=L<x+w&&L+120>x&&Tp<y+h&&Tp+120>y;if(hit)selSet.add(d._n);else if(!keepCtrl)selSet.delete(d._n);});paint();};
+   cv.onpointerup=()=>{cv.onpointermove=cv.onpointerup=null;bx.remove();
+    if(c===0){if(moved>10){if(same(cur(),DOC))T.hit(0);else{T.err();selSet.clear();paint();}}else T.err();}
+    else if(c===3){check();}
+    else if(c<5&&moved>10)T.err();};};
+ }});
+/* --- Scroll wheel, scroll bar and sliders --- */
+reg({id:'scr',title:'Scroll and sliders',skill:'Scroll with the wheel and the scroll bar, and drag a slider to a value.',
+ theory:'<ul><li>When a list is longer than the window, a <b>scroll bar</b> appears on the right. You can move the content with the <b>mouse wheel</b> (roll it forward to go up, backward to go down) or by <b>dragging the thumb</b> (the gray bar inside the scroll bar).</li><li>A <b>slider</b> is a bar with a small circle. Press the circle, <b>drag</b> it left or right, and release it at the value you need. Windows uses sliders for <b>volume</b> and <b>brightness</b>.</li><li>Move the pointer over the list before you use the wheel.</li></ul>',
+ brief:'Scroll the contact list, then set the sliders. The numbers show the current value.',
+ build:()=>{
+  grid();
+  const NM=['Alan Brooks','Beth Carter','Carlos Diaz','Diana Evans','Eric Foster','Fiona Gray','George Harris','Hannah Ito','Ivan Jones','Julia King','Kevin Lopez','Laura Mills','Mario Nunez','Nora Ortiz','Oscar Perez','Paula Quinn','Rafael Ruiz','Sofia Torres','Tomas Vega','Uma Walker','Victor Xu','Wendy Young','Xavier Zane','Yolanda Adams','Zoe Zimmer'];
+  const T=Tasks('You are looking for a contact and adjusting the sound and screen of a computer.',[
+   {t:'Use the <b>mouse wheel</b> to scroll down the list and click <b>[Zoe Zimmer]</b>.',pts:2,hint:'point at the list, then roll the wheel backward'},
+   {t:'Drag the <b>scroll bar thumb</b> to the top of the list and click <b>[Alan Brooks]</b>.',pts:2,hint:'do not use the wheel: press the gray bar on the right side and drag it up'},
+   {t:'Drag the <b>Volume</b> slider to <b>[75]</b>.',pts:2},{t:'Drag the <b>Brightness</b> slider to <b>[25]</b>.',pts:2}]);
+  const box=mkBox(stage,{position:'absolute',left:'70px',top:'40px',width:'430px',height:'520px',background:'#fff',border:'2px solid #c9d7f5',borderRadius:'12px',overflowY:'scroll',overflowX:'hidden'});
+  box.id='scl';const st=document.createElement('style');st.textContent='#scl::-webkit-scrollbar{width:20px}#scl::-webkit-scrollbar-track{background:#e9eefb}#scl::-webkit-scrollbar-thumb{background:#7a8fc4;border-radius:10px;border:3px solid #e9eefb}';document.head.append(st);onClean(()=>st.remove());
+  let wheelN=0;box.addEventListener('wheel',()=>{wheelN++;},{passive:true});
+  NM.forEach((n,i)=>{const r=mkBox(box,{height:'52px',lineHeight:'52px',padding:'0 18px',borderBottom:'1px solid #eef2fb',font:'600 18px system-ui',color:'#1b2a4e',cursor:'pointer'},'👤 '+n);
+   r.onclick=()=>{const c=T.cur;if(c===0){if(n==='Zoe Zimmer'){T.hit(0);wheelN=0;}else T.err();}else if(c===1){if(n==='Alan Brooks'){if(wheelN===0)T.hit(1);else{T.err();wheelN=0;}}else T.err();}};});
+  const mk=(name,y,idx,target)=>{const lb=mkBox(stage,{position:'absolute',left:'600px',top:y+'px',font:'700 22px system-ui',color:'#1b2a4e'},name+': <span id="v'+idx+'">50</span>');
+   const tr=mkBox(stage,{position:'absolute',left:'600px',top:y+50+'px',width:'320px',height:'10px',background:'#c9d7f5',borderRadius:'6px'});
+   const th=mkBox(tr,{position:'absolute',top:'-11px',left:'150px',width:'32px',height:'32px',borderRadius:'50%',background:'#2f6bff',border:'4px solid #fff',boxShadow:'0 2px 6px #0006',cursor:'grab',touchAction:'none'});
+   th.onpointerdown=e=>{e.preventDefault();th.setPointerCapture(e.pointerId);const x0=tr.getBoundingClientRect(),s=x0.width/320;
+    th.onpointermove=m=>{const v=clamp((m.clientX-x0.left)/s,0,320);th.style.left=v-16+'px';lb.querySelector('span').textContent=Math.round(v/3.2);};
+    th.onpointerup=()=>{th.onpointermove=th.onpointerup=null;const val=Math.round((parseFloat(th.style.left)+16)/3.2);
+     if(T.cur===idx){if(Math.abs(val-target)<=4)T.hit(idx);else T.err();}};};};
+  mk('🔊 Volume',160,2,75);mk('☀️ Brightness',330,3,25);
+ }});
+/* --- File Explorer basics: create folders --- */
+reg({id:'fm1',title:'File Explorer basics: create folders',skill:'Create and name folders, open them, and move up and back.',
+ theory:'<ul><li><b>File Explorer</b> is the program that shows the files and folders of the computer. A <b>folder</b> keeps related files together.</li><li>To <b>create a folder</b>: right-click an <b>empty space</b>, point to <b>New</b>, and click <b>Folder</b>. (The <b>＋ New</b> button on the toolbar does the same.) The name box opens by itself: key in the name and press <b>Enter</b>.</li><li><b>Double-click</b> a folder to open it. The <b>↑ Up</b> button goes to the folder that contains the current one. The <b>← Back</b> button returns to the last folder you visited. The <b>left pane</b> lists the main folders: click one to open it.</li><li>If you make a mistake, click <b>↶ Undo</b> (or press <b>Ctrl + Z</b>).</li></ul>',
+ brief:'Create the folders for the FBLA chapter. If you make a mistake, click Undo.',
+ build:()=>{
+  stage.append(el('wall'));
+  const docs=N('Documents','folder',[N('Notes','docx')]);
+  const root=link(N('This PC','folder',[docs,N('Pictures','folder',[]),N('Downloads','folder',[])]));
+  const g=nm=>find(root,n=>n.name===nm&&isF(n));
+  const T=Tasks('You are organizing the Documents folder of the chapter computer. Create each folder with the exact name given.',[
+   {t:'Right-click an <b>empty space</b>, point to <b>New</b>, click <b>Folder</b>, key in <b>[FBLA Chapter]</b>, and press Enter.',pts:3,hint:'New has an arrow ›; slide the pointer to the right to open its submenu'},
+   {t:'Double-click the <b>FBLA Chapter</b> folder to open it.',pts:1},
+   {t:'Inside <b>FBLA Chapter</b>, create a new folder named <b>[Meetings]</b>.',pts:2,hint:'you can use the ＋ New button on the toolbar'},
+   {t:'Create another folder named <b>[Reports]</b>.',pts:2},
+   {t:'Click the <b>↑ Up</b> button to go back to the Documents folder.',pts:1},
+   {t:'In the left pane, click the <b>Pictures</b> folder.',pts:1},
+   {t:'Click the <b>← Back</b> button.',pts:1}]);
+  const w=Win({lock:true,title:'File Explorer',icon:'📁',x:60,y:30,w:880,h:500,fixed:true,noMax:true});
+  let prev=null;
+  Explorer(w.body,root,{start:docs,on:(ev,d,ex)=>{const c=T.cur;
+    if(ev==='navigate'){const f=g('FBLA Chapter');
+      if(c===1&&f&&d===f)T.hit(1);
+      else if(c===4&&d===docs&&prev===f)T.hit(4);
+      else if(c===5&&d===g('Pictures'))T.hit(5);
+      else if(c===6&&d===docs&&prev===g('Pictures'))T.hit(6);
+      prev=d;return;}
+    if(['new','rename','delete','move','copy','paste'].includes(ev)){
+      if((ev==='copy'||ev==='move')&&ex.pasting)return;
+      const f=g('FBLA Chapter');
+      if(ev==='new'&&c===0&&isF(d)&&d.name==='FBLA Chapter'&&d.parent===docs)T.hit(0);
+      else if(ev==='new'&&c===2&&isF(d)&&d.name==='Meetings'&&f&&d.parent===f)T.hit(2);
+      else if(ev==='new'&&c===3&&isF(d)&&d.name==='Reports'&&f&&d.parent===f)T.hit(3);
+      if(T.cur===c){T.err();ex.undo();ex.toast('The folder needs the exact name and place in the task. It was undone: try again.');}}
+  }});
+  prev=docs;
+ }});
 /* ===== ORDER + ENGLISH METADATA ===== */
 const META={
 '1a':{day:1,title:'Desktop PC: identify and power on',skill:'Recognize the four external parts of a desktop PC and turn it on in order.',
@@ -1751,15 +1928,15 @@ const META={
  brief:'Edit and save the document using keyboard shortcuts. Use the mouse only to select.'},
 };
 const ORDER=['1a','1b','mExt','cls','mInt','int','mPrt','prt',
- '1c','1d','2a',
+ '1c','1d','2a','rsz','dnd','sel','scr',
  'mWin','st','4a',
- '2b','3b',
+ 'fm1','2b','3b',
  'rib','mWord','2c','3c','fmt1','fmt2',
  'mKA','mKB','mFn','esp',
  'mWinS','wk',
  'mWS1','mWS2','mWS3','5a','5b','fh','5d'];
 const TOPIC={};
-[['1a','1b','mExt','cls','mInt','int','mPrt','prt'],['1c','1d','2a'],['mWin','st','4a'],['2b','3b'],['rib','mWord','2c','3c','fmt1','fmt2'],['mKA','mKB','mFn','esp'],['mWinS','wk'],['mWS1','mWS2','mWS3','5a','5b','fh','5d']].forEach((l,i)=>l.forEach(id=>TOPIC[id]=i+1));
+[['1a','1b','mExt','cls','mInt','int','mPrt','prt'],['1c','1d','2a','rsz','dnd','sel','scr'],['mWin','st','4a'],['fm1','2b','3b'],['rib','mWord','2c','3c','fmt1','fmt2'],['mKA','mKB','mFn','esp'],['mWinS','wk'],['mWS1','mWS2','mWS3','5a','5b','fh','5d']].forEach((l,i)=>l.forEach(id=>TOPIC[id]=i+1));
 (function(){const all=MISSIONS.slice();MISSIONS.length=0;ORDER.forEach(id=>{const m=all.find(x=>x.id===id);if(!m)throw new Error('missing '+id);if(META[id])Object.assign(m,META[id]);m.day=TOPIC[id];MISSIONS.push(m);});})();
 /* ===== MENU, TOPICS AND RESULTS ===== */
 function dayScreen(n){
