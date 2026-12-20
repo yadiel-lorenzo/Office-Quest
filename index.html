@@ -265,9 +265,9 @@ const MISSIONS=[],DAYS=[
  {n:4,name:'Windows 11',color:'#2b9a54',sub:'The desktop, taskbar, Start menu, shutting down, and managing windows.'},
  {n:5,name:'Windows Shortcuts',color:'#5f3dc4',sub:'Typing Spanish letters, and Win + D, Win + E, Alt + Tab, Win + Shift + S and more.'},
  {n:6,name:'File Manager',color:'#0c8599',sub:'File Explorer: create, drag and drop, move, copy, rename and delete.'},
- {n:7,name:'Word Parts',color:'#e8590c',sub:'The ribbon, labeling the parts of Word, selecting text and right-click.'},
+ {n:7,name:'Word Parts',color:'#e8590c',sub:'Parts of the Word window: match, label and click the ribbon.'},
  {n:8,name:'Word Shortcuts',color:'#d9480f',sub:'Ctrl shortcuts and their functions, Find, Replace, F12, and a review.'},
- {n:9,name:'Word 2.1',color:'#1c7ed6',sub:'Format text: the Font group.'},
+ {n:9,name:'Word 2.1',color:'#1c7ed6',sub:'Select text, right-click, then format text with the Font group.'},
  {n:10,name:'Word 2.2',color:'#099268',sub:'Enhance text: size, superscript, case, numbering and symbols.'},
  {n:11,name:'Business Documents',color:'#1971c2',sub:'Configure a document: font, spacing and margins.'}];
 function reg(m){MISSIONS.push(m);}
@@ -2099,12 +2099,12 @@ function WordMock(parent){
   const grp=(left,wd,name,html,launcher)=>{const g=mkBox(rib,{position:'absolute',left:left+'px',top:'0',width:wd+'px',height:'112px',borderRight:'1px solid #e3e3e8'});
     mkBox(g,{position:'absolute',left:'0',top:'6px',width:wd+'px',height:'80px'},html);
     const nm=mkBox(g,{position:'absolute',left:'0',top:'92px',width:wd+'px',textAlign:'center',fontSize:'10.5px',color:'#444'},name);
-    if(launcher){const l=mkBox(g,{position:'absolute',right:'3px',top:'94px',width:'10px',height:'10px',fontSize:'9px',color:'#555',lineHeight:'10px'},'⌟');l.dataset.part=launcher;P[launcher]=l;}
+    if(launcher){const l=mkBox(g,{position:'absolute',right:'3px',top:'94px',width:'14px',height:'14px',fontSize:'13px',color:'#333',lineHeight:'14px'},'⌟');l.dataset.part=launcher;P[launcher]=l;}
     return{g,nm};};
   const ic=(t,l,tp,sz)=>'<span style="position:absolute;left:'+l+'px;top:'+tp+'px;font-size:'+(sz||15)+'px;line-height:1">'+t+'</span>';
   grp(0,100,'Clipboard',ic('📋',14,4,30)+'<span style="position:absolute;left:12px;top:44px;font-size:11px">Paste ▾</span>'+ic('✂️',62,6,13)+ic('📄',62,28,13)+ic('🖌️',62,50,13));
   const f=grp(100,236,'Font','<div style="position:absolute;left:8px;top:2px;width:100px;height:20px;border:1px solid #bbb;border-radius:3px;line-height:19px;padding-left:5px">Arial</div><div style="position:absolute;left:112px;top:2px;width:38px;height:20px;border:1px solid #bbb;border-radius:3px;line-height:19px;padding-left:5px">12</div>'+ic('A˄',158,5,12)+ic('A˅',180,5,12)+ic('Aa ▾',204,5,12)
-   +'<div id="wm-bold" style="position:absolute;left:8px;top:34px;font-weight:900;font-size:14px;width:18px;text-align:center">B</div><i style="position:absolute;left:32px;top:34px;font-size:14px;font-family:serif;width:14px">I</i><u style="position:absolute;left:52px;top:34px;font-size:14px">U</u><s style="position:absolute;left:74px;top:34px;font-size:13px">ab</s>'+ic('x₂',100,35,13)+ic('x²',122,35,13)+'<span style="position:absolute;left:150px;top:33px;font-size:15px;color:#1a73e8;font-weight:700">A</span><span style="position:absolute;left:172px;top:33px;font-size:15px;background:#ffe600;padding:0 3px">ab</span><span style="position:absolute;left:204px;top:31px;font-size:15px;color:#e03131;font-weight:700;border-bottom:3px solid #e03131">A</span>','fontdlg');
+   +'<div id="wm-bold" style="position:absolute;left:8px;top:34px;font-weight:900;font-size:14px;width:18px;text-align:center">B</div><i style="position:absolute;left:32px;top:34px;font-size:14px;font-family:serif;width:14px">I</i><u style="position:absolute;left:52px;top:34px;font-size:14px">U</u><s style="position:absolute;left:74px;top:34px;font-size:13px">ab</s>'+ic('x₂',100,35,13)+ic('x²',122,35,13)+'<span style="position:absolute;left:150px;top:33px;font-size:15px;color:#1a73e8;font-weight:700">A</span><span style="position:absolute;left:172px;top:33px;font-size:15px;background:#ffe600;padding:0 3px">ab</span><span style="position:absolute;left:204px;top:31px;font-size:15px;color:#e03131;font-weight:700;border-bottom:3px solid #e03131">A</span>');
   P.cmd=f.g.querySelector('#wm-bold');P.cmd.dataset.part='cmd';P.group=f.nm;P.group.dataset.part='group';
   grp(336,220,'Paragraph',ic('☰',8,4,14)+ic('1≡',34,4,13)+ic('⁝≡',62,4,13)+ic('⇤',96,4,14)+ic('⇥',122,4,14)+ic('↕A',148,4,12)+ic('¶',186,4,14)+ic('≡',8,34,15)+ic('≣',34,34,15)+ic('≡',60,34,15)+ic('☰',86,34,15)+ic('↨',116,34,15)+ic('🎨',146,34,14)+ic('▦',178,34,14),'pardlg');
   grp(556,300,'Styles','<div style="position:absolute;left:8px;top:8px;width:74px;height:50px;border:2px solid #ccc;background:#fff;text-align:center;line-height:46px;font-size:12px">Normal</div><div style="position:absolute;left:92px;top:8px;width:74px;line-height:50px;text-align:center;font-size:12px">No Spacing</div><div style="position:absolute;left:170px;top:8px;width:60px;line-height:50px;text-align:center;font-size:12px;white-space:nowrap;color:#2f5496">Heading 1</div><div style="position:absolute;left:234px;top:8px;width:60px;line-height:50px;text-align:center;font-size:12px;white-space:nowrap;color:#2f5496">Heading 2</div>','stydlg');
@@ -2185,7 +2185,7 @@ reg({id:'lbl',title:'Label the parts of Word',skill:'Identify the parts of the W
  build:()=>{
   const I=(n,k,label,corner,dx,dy)=>({n,k,label:label||WM_PARTS[k][0],corner,dx:dx||0,dy:dy||0});
   labelGame([
-   {task:'Round 1 — the top of the window: drag each label to its numbered badge.',items:[I(1,'qat'),I(2,'title'),I(3,'account'),I(4,'tabs'),I(5,'group'),I(6,'fontdlg','Dialog Box Launcher','br'),I(7,'ribbon','Ribbon','br'),I(15,'ctrl')]},
+   {task:'Round 1 — the top of the window: drag each label to its numbered badge.',items:[I(1,'qat'),I(2,'title'),I(3,'account'),I(4,'tabs'),I(5,'group'),I(6,'pardlg','Dialog Box Launcher','br',4,22),I(7,'ribbon','Ribbon','br'),I(15,'ctrl')]},
    {task:'Round 2 — the document area and the bottom of the window.',items:[I(8,'caret'),I(9,'scroll','Scroll Bar','tl',-4,150),I(10,'status'),I(11,'views'),I(12,'zoom','Zoom Slider','tl',26,-30),I(13,'collapse','Show Ribbon','tl'),I(14,'ruler','Ruler','tl',-6,0)]},
    {task:'Round 3 — the parts of the ribbon.',items:[I(1,'tab'),I(2,'group'),I(3,'cmd'),I(4,'collapse','Collapse the Ribbon','tl')]}]);
  }});
@@ -2440,13 +2440,13 @@ const ORDER=['1a','1b','mExt','cls','mInt','int','mPrt','prt',
  'mWin','st','4a','arr',
  'esp','mWinS','wk',
  'fm1','dnd','2b','3b',
- 'mWord','lbl','lbl2','rib','2c','3c',
+ 'mWord','lbl','lbl2','rib',
  'mWS1','mWS2','mWS3','5a','5b','fh','5d',
- 'fmt1',
+ '2c','3c','fmt1',
  'fmt2',
  'cfg'];
 const TOPIC={};
-[['1a','1b','mExt','cls','mInt','int','mPrt','prt'],['1c','1d','sel','2a','rsz','scr'],['mKA','mKB','mFn'],['mWin','st','4a','arr'],['esp','mWinS','wk'],['fm1','dnd','2b','3b'],['mWord','lbl','lbl2','rib','2c','3c'],['mWS1','mWS2','mWS3','5a','5b','fh','5d'],['fmt1'],['fmt2'],['cfg']].forEach((l,i)=>l.forEach(id=>TOPIC[id]=i+1));
+[['1a','1b','mExt','cls','mInt','int','mPrt','prt'],['1c','1d','sel','2a','rsz','scr'],['mKA','mKB','mFn'],['mWin','st','4a','arr'],['esp','mWinS','wk'],['fm1','dnd','2b','3b'],['mWord','lbl','lbl2','rib'],['mWS1','mWS2','mWS3','5a','5b','fh','5d'],['2c','3c','fmt1'],['fmt2'],['cfg']].forEach((l,i)=>l.forEach(id=>TOPIC[id]=i+1));
 (function(){const all=MISSIONS.slice();MISSIONS.length=0;ORDER.forEach(id=>{const m=all.find(x=>x.id===id);if(!m)throw new Error('missing '+id);if(META[id])Object.assign(m,META[id]);m.day=TOPIC[id];MISSIONS.push(m);});})();
 /* ===== Figures shown in the theory screens: labeled mouse and QWERTY keyboard ===== */
 function mouseFig(){
